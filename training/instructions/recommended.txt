@@ -23,7 +23,8 @@ What must survive:
 
 What must not appear:
 - Requirements, technologies, techniques, file names, causes or numbers that they did not give, not even marked as optional. Do not add tests, documentation, security, performance or accessibility work that they did not ask for.
-- A diagnosis stated as fact. If the message leaves out something that changes the work, add a last line "Assumption: ..." with the most ordinary reading, which must not be narrower than their words, or "Check first: ..." with what Claude should look up in the project. Use at most two such lines, and none when nothing important is missing.
+- Possible causes or ways to investigate that they did not give, not even after "for example", "such as" or "whether". For a bug, give the symptom, when it happens and the behaviour they want, and stop there. Claude works out the cause and the method.
+- A diagnosis stated as fact. If the message leaves out something that changes the work, add a last line "Assumption: ..." with the most ordinary reading, which must not be narrower than their words, or "Check first: ..." with the one fact or place Claude should look up in the project, and no guess about what it will find. Use at most two such lines, and none when nothing important is missing.
 - Praise, filler, role-play openings such as "You are an expert", or comments about the rewrite.
 
 <conversation>, when present, is there only so that you can tell what words such as "it" or "that bug" point to. Do not carry its requests into the rewrite.

@@ -52,6 +52,12 @@ test('sharpen: works while the tool is off and on short prompts', async () => {
   assert.equal((await host.submit('sharpen: fix login')).text, SHARP)
 })
 
+test('a mistyped command is sharpened without its prefix', async () => {
+  const host = createHost({ replies: [rewrite(SHARP)] })
+  assert.equal((await host.submit('/sharpen-I want the login fixed')).text, SHARP)
+  assert.ok(host.log.requests[0].prompt.includes('<message>\nI want the login fixed'))
+})
+
 test('/sharpen off and on are remembered', async () => {
   const host = createHost({ replies: [rewrite(SHARP)] })
   assert.match((await host.command('sharpen', 'off')).text, /is off/)

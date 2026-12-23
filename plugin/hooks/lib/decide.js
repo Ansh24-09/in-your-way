@@ -1,7 +1,9 @@
 // Decides, without any model call, whether a submitted prompt should be rewritten.
 
 export const RAW_PREFIX = /^\s*raw:[ \t]*/i
-export const FORCE_PREFIX = /^\s*sharpen:[ \t]*/i
+// Also takes a mistyped command, such as "/sharpen-I want...", which reaches the
+// hook as plain text. A real command arrives with `command` set.
+export const FORCE_PREFIX = /^\s*(?:sharpen:|\/sharpen(?:-preview)?[-:])[ \t]*/i
 export const MAX_PROSE_CHARS = 8000
 
 // Prompts from these places are a person's own words. Notifications, schedules,

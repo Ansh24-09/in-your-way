@@ -2,13 +2,19 @@
 
 This improves the rewriting instructions (`plugin/instructions.txt`) by scoring them on sample messages. No model is fine-tuned.
 
-**Use `instructions/recommended.txt`** (the same text as `v6.txt`). It keeps the reply format of plugin 0.1.1.
+**Use `instructions/recommended.txt`** (the same text as `v7.txt`). It keeps the reply format of plugin 0.1.1.
+
+## v7: no suggested causes or steps
+
+In live use, a bug report came back with debugging steps and example causes the person never gave. v7 forbids both. It was checked by reading, not by a blind judge: 18 messages, 12 of them `held3` samples and 6 that read like bug reports. None of the 18 rewrites offered a cause or a debugging step the message didn't raise, while v6 did so on about half of the same 12. One rewrite still narrowed a vague request ("confusing" became "options and labels").
+
+The cost is shorter rewrites with fewer pointers on where to look, which the judges in round 2 liked. v7 has not been compared with v6 on unseen messages.
 
 ## Round 2: v6 against v5, on 24 messages neither had seen
 
 Two blind judges scored the same rewrites.
 
-| | v5 | v6 (recommended) |
+| | v5 | v6 |
 | :- | :- | :- |
 | Preferred, judge 1 / judge 2 | 3 / 5 | 15 / 15 |
 | Sentences that repeat something already said | 14 / 14 | 4 / 3 |
@@ -47,7 +53,8 @@ The accuracy gap is one message, which is too small to call proven. Each version
 | v3 | v2 on the 0.1.1 format. Lost on the first held-out set: 18 of 20 accurate against 19, preferred 3 to 6. Dropped |
 | v4 | Kept what helped and removed the extra headings |
 | v5 | v4 plus one line, so that a replaced number is still named. Shipped in plugin 0.1.4 |
-| v6 | v5 with a stricter rule for "Done when" and assumptions that may not narrow the request. Recommended |
+| v6 | v5 with a stricter rule for "Done when" and assumptions that may not narrow the request |
+| v7 | v6 plus a ban on suggested causes and investigation steps. Recommended |
 
 ## Files
 
