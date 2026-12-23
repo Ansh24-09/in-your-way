@@ -1,4 +1,4 @@
-# In Your Way: interface (v0.1.9)
+# In Your Way: interface (v0.1.8)
 
 Form: a Claude Code **mod** (a plugin with a hooks module). Its `prompt.submit` hook can replace the prompt text, which a `UserPromptSubmit` settings hook cannot. Docs: https://code.claude.com/docs/en/plugins/mods/events.md, "Rewrite or add to a prompt". There are no settings hooks and no skills.
 

@@ -1,0 +1,1 @@
+{"action": "rewrite", "prompt": "Fix the site search so that it stays responsive when I type fast, and so that the results shown always match the text currently in the search box. Right now the search lags behind my typing, and intermittently it shows old results.", "limits": []}

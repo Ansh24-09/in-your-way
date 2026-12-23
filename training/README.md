@@ -2,13 +2,19 @@
 
 This improves the rewriting instructions (`plugin/instructions.txt`) by scoring them on sample messages. No model is fine-tuned.
 
-**Use `instructions/recommended.txt`** (`v13.txt` with one term corrected after scoring: "regression since the update" instead of "introduced by", which states a cause). It keeps the reply format of plugin 0.1.1.
+**Use `instructions/recommended.txt`** (the same text as `v10.txt`, shipped in plugin 0.1.8). It keeps the reply format of plugin 0.1.1.
+
+## Correction: v13 was withdrawn
+
+v13 won round 4 below and shipped in plugin 0.1.9, but both of its first two live rewrites were wrong. It stated causes the person never gave, turned a "maybe" into a requirement, and missed a conflict that v10 had flagged.
+
+The round 4 scores did not predict this. Every scored rewrite came from a helper that rewrote many messages in one batch, while the add-on sends one message per call. A later test with one message per helper (v15) repeated a fault seen live in 0.1.9, which suggests that the batches hid faults. That affects all the scores in this file, so read them as comparisons between versions, not as live accuracy. Future checks should rewrite one message per run.
 
 ## Round 4: v13 against v10, on 16 prompts neither had seen
 
 The goal was stronger engineering wording at the same accuracy. Two blind judges scored the same rewrites.
 
-| | v10 | v13 (recommended) |
+| | v10 | v13 (withdrawn) |
 | :- | :- | :- |
 | Engineering wording, 0 to 3, judge 1 / judge 2 | 1.88 / 1.44 | 2.56 / 2.44 |
 | Preferred | 4 / 2 | 9 / 9 |
@@ -92,11 +98,13 @@ The accuracy gap is one message, which is too small to call proven. Each version
 | v9 | v8, opening with the task again. Dropped the reason on some prompts |
 | v10 | v9 plus a worked example for the reason and a final check. Shipped in plugin 0.1.8 |
 | v11, v12 | A longer list of terms, then a worked example. The wording stayed plain. Dropped after one run each on seen prompts |
-| v13 | Written as a senior engineer rather than an editor, with a technical register and a rule for requests that clash with a limit. Recommended |
+| v13 | Written as a senior engineer rather than an editor, with a technical register and a rule for requests that clash with a limit. Shipped in 0.1.9, withdrawn after two bad live rewrites |
+| v14 | v13 with a ban on explaining the mechanism of a bug. One batch on seen prompts, then dropped with v13 |
+| v15-draft | v10 with stronger terms added phrase by phrase. Tried on four prompts, one per run: no invented causes and every "maybe" kept, but one changed meaning and one missed conflict. Not ready |
 
 ## Files
 
-- `make_samples.py` writes `samples.json`: 136 messages (32 for tuning, in `tune` and `tune2`; 104 written as unseen, in `held` to `held6`). All have now been read, so a future comparison needs new unseen ones.
+- `make_samples.py` writes `samples.json`: 152 messages (32 for tuning, in `tune` and `tune2`; 120 written as unseen, in `held` to `held7`). `held7` has not been run yet. All others have been read, so a future comparison needs new unseen ones.
 - `flatten.py`, `score.py`, `code_check.mjs`: turn replies into text, check literals, and run the plugin's own checks.
 - `make_blind_pairs.py`, `compare.py`: prepare a blind comparison and total the verdict.
 - `runs/`: every rewrite, verdict and key behind the numbers above.
