@@ -1,6 +1,6 @@
 # In Your Way
 
-You type a rough prompt. In Your Way rewrites it as a precise engineering brief, and Claude reads that instead. The rewritten prompt shows in your transcript, so you can see what Claude was given.
+You type a rough prompt. In Your Way rewrites it as a precise engineering brief, and Claude reads that instead. A strip above the prompt box shows what Claude was given.
 
 It runs in Claude Code: the terminal, the Code tab of the Claude Desktop app, and the VS Code extension. It needs Claude Code 2.1.323 or later. It does not run in ordinary claude.ai chats.
 
@@ -22,6 +22,7 @@ It runs in Claude Code: the terminal, the Code tab of the Claude Desktop app, an
 | `sharpen: ...` | Rewritten even if the tool is off or the prompt is short |
 | `/sharpen-preview ...` | Shows the rewrite and sends nothing |
 | `/sharpen off`, `/sharpen on` | Turns rewriting off or on, and remembers it |
+| `/sharpen last` | Shows your last prompt as typed and as Claude received it |
 | `/sharpen` | Shows whether it is on |
 
 Short replies such as "yes, go ahead", slash commands, and prompts over 8,000 characters (not counting code blocks and pasted text) are never changed.
