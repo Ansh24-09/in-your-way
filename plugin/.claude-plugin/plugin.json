@@ -1,0 +1,31 @@
+{
+  "name": "in-your-way",
+  "displayName": "In Your Way",
+  "version": "0.1.2",
+  "description": "Turns a rough prompt into a precise engineering brief before Claude reads it",
+  "author": { "name": "Shivansh" },
+  "keywords": ["prompt", "rewrite", "context"],
+  "engines": { "claude-code": ">=2.1.323" },
+  "userConfig": {
+    "auto_sharpen": {
+      "type": "boolean",
+      "title": "Sharpen every prompt",
+      "description": "Rewrite each prompt you type. When off, only prompts that start with sharpen: are rewritten. /sharpen on and /sharpen off override this.",
+      "default": true
+    },
+    "model": {
+      "type": "string",
+      "title": "Rewriting model",
+      "description": "The model that rewrites your prompt: haiku is fast, sonnet is more careful. It uses your own Claude plan or API key.",
+      "default": "haiku"
+    },
+    "min_words": {
+      "type": "number",
+      "title": "Shortest prompt to rewrite",
+      "description": "Prompts with fewer words than this are sent exactly as typed.",
+      "default": 3,
+      "min": 1,
+      "max": 50
+    }
+  }
+}

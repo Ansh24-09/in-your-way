@@ -1,0 +1,4 @@
+{
+  "description": "Rewrites a typed prompt before Claude reads it",
+  "modules": ["./register.js"]
+}

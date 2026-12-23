@@ -1,0 +1,12 @@
+{
+  "name": "in-your-way-local",
+  "description": "Local catalog for the In Your Way plugin",
+  "owner": { "name": "Shivansh" },
+  "plugins": [
+    {
+      "name": "in-your-way",
+      "source": "./",
+      "description": "Turns a rough prompt into a precise engineering brief before Claude reads it"
+    }
+  ]
+}

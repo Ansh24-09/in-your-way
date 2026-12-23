@@ -1,0 +1,171 @@
+import { lift, preview, restore, wordsOnly } from './lib/blocks.js'
+import { FORCE_PREFIX, decide } from './lib/decide.js'
+import { findLosses, findUnreported } from './lib/fidelity.js'
+import {
+  SCHEMA, buildPrompt, isBloated, originalNote, readReply, recentTurns,
+} from './lib/rewrite.js'
+
+const FIRST_TRY_MS = 20000
+const RETRY_MS = 12000
+
+const USAGE = [
+  '/sharpen on: rewrite every prompt',
+  '/sharpen off: send prompts as typed',
+  '/sharpen-preview <text>: show the rewrite without sending it',
+  'Start a prompt with raw: to skip the rewrite once, or sharpen: to force it once.',
+].join('\n')
+
+// Why a prompt that should have been rewritten went out as typed
+const FAILURES = {
+  'no-instructions': 'instructions.txt could not be read',
+  'no-answer': 'the rewriting model did not answer',
+  'bad-reply': 'the rewriting model gave an unusable reply',
+  'lost-details': 'the rewrite dropped details you gave',
+  bloated: 'the rewrite was padded',
+}
+
+async function isEnabled($, options, session) {
+  if (session.choice !== undefined) return session.choice
+  try {
+    const saved = await $.store.get('enabled')
+    if (typeof saved === 'boolean') return saved
+  } catch {
+    // An unreadable store falls back to the configured default
+  }
+  return options.auto_sharpen !== false
+}
+
+async function readTurns($) {
+  try {
+    return recentTurns(await $.session.messages())
+  } catch {
+    return []
+  }
+}
+
+async function readInstructions($) {
+  try {
+    return (await $.fs.read(`${$.plugin.root}/instructions.txt`)).trim()
+  } catch {
+    return ''
+  }
+}
+
+/** Resolves to { status: 'rewritten', text, note }, { status: 'unchanged' } or { status: 'failed', reason }. */
+async function sharpen($, text, { model, attachmentCount }) {
+  const system = await readInstructions($)
+  if (!system) return { status: 'failed', reason: 'no-instructions' }
+  const { prose, blocks } = lift(text)
+  const words = wordsOnly(prose, blocks)
+  const turns = await readTurns($)
+  const previews = blocks.map(preview)
+  let losses = []
+  let unreported = []
+  let isRetry = false
+
+  for (const timeoutMs of [FIRST_TRY_MS, RETRY_MS]) {
+    let answer
+    try {
+      answer = await $.model.complete({
+        model,
+        system,
+        prompt: buildPrompt({ prose, previews, turns, attachmentCount, losses, unreported }),
+        schema: SCHEMA,
+        maxTokens: 4096,
+        effort: 'low',
+        timeoutMs,
+      })
+    } catch {
+      return { status: 'failed', reason: 'no-answer' }
+    }
+    if (!answer.isAnswered) return { status: 'failed', reason: 'no-answer' }
+
+    const reply = readReply(answer.text)
+    if (!reply) return { status: 'failed', reason: 'bad-reply' }
+    if (reply.action === 'unchanged') return { status: 'unchanged' }
+    if (isBloated(prose, reply.prompt)) return { status: 'failed', reason: 'bloated' }
+
+    const { orders, maybe } = findUnreported(words, reply.limits)
+    losses = [...findLosses(words, reply.prompt, reply.limits), ...orders]
+    unreported = maybe
+    // Asked twice, the model stands by its reading that nothing was forbidden there
+    if (losses.length === 0 && (unreported.length === 0 || isRetry)) {
+      return { status: 'rewritten', text: restore(reply.prompt, blocks), note: originalNote(prose) }
+    }
+    isRetry = true
+  }
+  return { status: 'failed', reason: 'lost-details' }
+}
+
+export function register(on, options) {
+  // Holds the /sharpen choice for this session when it can't be saved
+  const session = { choice: undefined }
+  const model = String(options.model || '').trim() || 'haiku'
+  const minWords = Number(options.min_words) || 3
+
+  on('session.start', async ($, e, next) => {
+    try {
+      await $.command.register({
+        name: 'sharpen',
+        description: 'Turn prompt sharpening on or off, or show its state',
+        argumentHint: '[on|off]',
+      })
+      await $.command.register({
+        name: 'sharpen-preview',
+        description: 'Show how a prompt would be rewritten, without sending it',
+        argumentHint: '<rough prompt>',
+      })
+    } catch (error) {
+      $.ui.log('Could not add the sharpen commands: ' + error.message)
+    }
+    return next(e)
+  })
+
+  on('prompt.submit', async ($, e, next) => {
+    const { prose, blocks } = lift(e.text)
+    const choice = decide(
+      { text: e.text, command: e.command, isMeta: e.isMeta, origin: e.origin?.kind, prose: wordsOnly(prose, blocks) },
+      { enabled: await isEnabled($, options, session), minWords },
+    )
+    if (choice.action === 'pass') {
+      return next(choice.text === e.text ? e : { ...e, text: choice.text })
+    }
+
+    const result = await sharpen($, choice.text, { model, attachmentCount: e.attachments?.length ?? 0 })
+    if (result.status === 'rewritten') {
+      $.ui.toast('Prompt sharpened. Start with raw: to skip.')
+      return next({ ...e, text: result.text, context: [...(e.context ?? []), result.note] })
+    }
+    if (result.status === 'failed') $.ui.toast('Sent as typed: ' + FAILURES[result.reason] + '.')
+    return next(choice.text === e.text ? e : { ...e, text: choice.text })
+  })
+
+  on('command.run', { command: 'sharpen' }, async ($, e) => {
+    const word = e.args.trim().toLowerCase()
+    if (word === 'on' || word === 'off') {
+      session.choice = word === 'on'
+      let scope = ''
+      try {
+        await $.store.set('enabled', session.choice)
+        // Saved, so read it from the store and follow changes made in other sessions
+        session.choice = undefined
+      } catch {
+        scope = ' for this session only, because the choice could not be saved'
+      }
+      return { text: 'Prompt sharpening is ' + word + scope + '.', isTextDisplayOnly: true }
+    }
+    const state = (await isEnabled($, options, session)) ? 'on' : 'off'
+    return { text: 'Prompt sharpening is ' + state + ', using ' + model + '.\n' + USAGE, isTextDisplayOnly: true }
+  })
+
+  on('command.run', { command: 'sharpen-preview' }, async ($, e) => {
+    const text = e.args.replace(FORCE_PREFIX, '').trim()
+    if (!text) return { text: 'Usage: /sharpen-preview <rough prompt>', isTextDisplayOnly: true }
+    const result = await sharpen($, text, { model, attachmentCount: 0 })
+    if (result.status === 'rewritten') return { text: result.text, isTextDisplayOnly: true }
+    if (result.status === 'unchanged') {
+      return { text: 'This prompt is already clear, so it would be sent as typed.', isTextDisplayOnly: true }
+    }
+    return { text: 'No rewrite: ' + FAILURES[result.reason] + '. It would be sent as typed.', isTextDisplayOnly: true }
+  })
+}

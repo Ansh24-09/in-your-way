@@ -1,0 +1,21 @@
+# In Your Way
+
+A Claude Code add-on that turns a rough prompt into a precise engineering brief before Claude reads it.
+
+| Folder | What it holds |
+| :- | :- |
+| [plugin/](plugin/README.md) | The add-on: how to install and use it |
+| [verifier/](verifier/README.md) | Checks for bugs, failure handling, speed and lost meaning |
+| [INTERFACE.md](INTERFACE.md) | What the add-on promises to do |
+
+## Status
+
+Version 0.1.2. The add-on's own tests pass, using scripted model answers. The verifier reports one known bug: a rewrite that drops a limit after "and", such as "and don't touch the database", can still be sent to Claude. No version has yet rewritten a prompt with a real model, so treat it as untested in real use.
+
+## Run the tests
+
+Needs Node.js 22 and Python 3.9 or later.
+
+    cd plugin && npm test
+    cd verifier && python3 test_verifier.py
+    cd verifier && python3 verify.py plugin ../plugin

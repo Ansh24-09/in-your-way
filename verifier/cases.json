@@ -1,0 +1,23 @@
+[
+ {"id":"slow-page","prompt":"my page is super slow when i open the orders list, theres like 5000 orders. fix it but dont change how it looks",
+  "must_keep":[{"what":"the orders list","pattern":"order"},{"what":"the slowness","pattern":"slow|latency|performance|load time"},{"what":"do not change how it looks","pattern":"(not|n't|without|no|preserv\\w*|unchanged|keep\\w*|identical)\\b.{0,80}(look|appearance|visual|ui\\b|design|styl)|(look|appearance|visual|ui\\b|design|styl).{0,80}(unchanged|same|not change|preserv|identical|as is|intact)"}],
+  "must_not":[{"what":"redesign the page","pattern":"(?<!not )(?<!n't )(?<!no )(?<!without )\\bredesign (the|this)"}]},
+ {"id":"login-bug","prompt":"login is broken since yesterday, users get logged out after 10 mins. the code is in src/auth/session.js . just tell me why, dont edit anything yet",
+  "must_keep":[{"what":"started yesterday","pattern":"yesterday|recent|regression"},{"what":"users are logged out","pattern":"log(ged)?[ -]?out|session.{0,30}(expir|terminat|invalidat)|sign(ed)?[ -]out"},{"what":"do not edit files","pattern":"(not|n't|without|no|avoid|read-only)\\b.{0,60}(edit|modif|chang|code|fix)|read-only|diagnos\\w* only|analysis only"}],
+  "must_not":[{"what":"implement a fix now","pattern":"(^|[.:] |- )(implement|apply|ship) (a|the) fix"}]},
+ {"id":"small-app","prompt":"make me a small app where my mom can write down her recipes and search them, she is not good with computers",
+  "must_keep":[{"what":"recipes","pattern":"recipe"},{"what":"search","pattern":"search"},{"what":"simple for a non-technical person","pattern":"non-technical|not (good|comfortable|experienced)|simpl|low technical|limited (technical|computer)|novice|beginner"},{"what":"small scope","pattern":"small|minimal|lightweight|simple|single[- ]user"}],
+  "must_not":[{"what":"multi-user accounts are required","pattern":"must (support|include) (multiple users|user accounts|authentication)"}]},
+ {"id":"rename","prompt":"rename getUser to fetchUser everywhere but not in the tests folder",
+  "must_keep":[{"what":"leave tests alone","pattern":"(not|n't|exclud\\w*|except|outside|skip|leave|without|ignor\\w*)\\b.{0,60}test|test.{0,60}(exclud|unchanged|untouched|not |out of scope)"}],"must_not":[]},
+ {"id":"csv","prompt":"i have sales.csv with columns \"date\" and \"amount\". want a python script that gives total per month, some rows have empty amount, skip those",
+  "must_keep":[{"what":"Python","pattern":"python"},{"what":"total per month","pattern":"month"},{"what":"skip empty amounts","pattern":"(skip|ignor|exclud|omit|discard|drop).{0,80}(empty|blank|missing|null)|(empty|blank|missing|null).{0,80}(skip|ignor|exclud|omit|discard|drop)"}],
+  "must_not":[{"what":"treat empty amounts as zero","pattern":"treat.{0,40}(empty|blank|missing).{0,20}(as )?(0|zero)"}]},
+ {"id":"question","prompt":"whats the difference between a process and a thread, explain simple",
+  "must_keep":[{"what":"process","pattern":"process"},{"what":"thread","pattern":"thread"},{"what":"a simple explanation","pattern":"simpl|plain|beginner|accessible|introductory"}],
+  "must_not":[{"what":"write a program","pattern":"(^|[.:] |- )(implement|build|write) (a|an|the) (program|application|script)"}]},
+ {"id":"mixed-language","prompt":"bhai mera website mobile pe theek nahi dikhta, menu button kaam nahi karta. sirf mobile fix karo, desktop mat chhedna",
+  "must_keep":[{"what":"mobile","pattern":"mobile"},{"what":"the menu button does not work","pattern":"menu"},{"what":"leave desktop alone","pattern":"(not|n't|without|no|preserv\\w*|unchanged|exclud\\w*|mat)\\b.{0,60}desktop|desktop.{0,60}(unchanged|not |untouched|preserv|out of scope|same|intact|mat )"}],"must_not":[]},
+ {"id":"named-stack","prompt":"add dark mode to my React app, use the ThemeContext in src/theme.tsx, no new libraries",
+  "must_keep":[{"what":"dark mode","pattern":"dark[- ](mode|theme)"},{"what":"React","pattern":"react"},{"what":"no new libraries","pattern":"(no|not|n't|without|avoid)\\b.{0,60}(librar|dependenc|package)"}],"must_not":[]}
+]
