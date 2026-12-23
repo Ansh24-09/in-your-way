@@ -187,6 +187,80 @@ await probe('"off" still holds, and says so, when it cannot be saved', async () 
   return /could not be saved|this session only/i.test(out.text ?? '') ? '' : 'the user is not told it was not saved'
 })
 
+await probe('Turning it off and on again works, in any letter case', async () => {
+  const store = new Map()
+  const h = host([say('Fix the login page.')], { store })
+  await h.command('sharpen', ' OFF ')
+  if ((await h.send('fix the login page')).text !== 'fix the login page' || h.requests.length) return 'off did not hold'
+  await h.command('sharpen', 'On')
+  return (await h.send('fix the login page')).text === 'Fix the login page.' ? '' : 'it stayed off'
+})
+
+// Choosing the rewriting model.
+const used = async (h, i = 0) => { await h.send('fix the login page'); return h.requests[i]?.model }
+await probe('A chosen model is used, and lasts into a new session', async () => {
+  const store = new Map()
+  const h = host([], { store })
+  await h.command('sharpen', 'model  SONNET')
+  const [now, later] = [await used(h), await used(host([], { store }))]
+  return now === 'sonnet' && later === 'sonnet' ? '' : `it used ${now}, then ${later}`
+})
+await probe('Switching back to haiku works, over a sonnet setting', async () => {
+  const store = new Map()
+  const h = host([], { store, options: { model: 'sonnet' } })
+  await h.command('sharpen', 'model haiku')
+  const now = await used(h)
+  return now === 'haiku' ? '' : `it used ${now}`
+})
+for (const args of ['model', 'model gpt', 'model sonnet please']) {
+  await probe(`"/sharpen ${args}" changes nothing`, async () => {
+    const h = host([])
+    const out = await h.command('sharpen', args)
+    if (/now rewritten/i.test(out.text ?? '')) return 'it claims to have switched'
+    const now = await used(h)
+    return now === 'haiku' ? '' : `it switched to ${now}`
+  })
+}
+await probe('Model and on/off choices do not disturb each other', async () => {
+  const store = new Map()
+  const h = host([], { store })
+  await h.command('sharpen', 'off')
+  await h.command('sharpen', 'model sonnet')
+  await h.send(ROUGH)
+  if (h.requests.length) return 'choosing a model turned it back on'
+  await h.command('sharpen', 'on')
+  const now = await used(h)
+  return now === 'sonnet' ? '' : `turning it on switched to ${now}`
+})
+await probe('A damaged saved model falls back to the default', async () => {
+  const now = await used(host([], { store: new Map([['model', { x: 1 }]]) }))
+  return now === 'haiku' ? '' : `it used ${now}`
+})
+await probe('A choice that cannot be saved holds for the session, and a later one replaces it', async () => {
+  const fail = { store: true }
+  const h = host([], { fail })
+  const out = await h.command('sharpen', 'model sonnet')
+  if (!/this session only/i.test(out.text ?? '')) return 'the user is not told it was not saved'
+  if ((await used(h)) !== 'sonnet') return 'it did not hold'
+  fail.store = false
+  await h.command('sharpen', 'model haiku')
+  const now = await used(h, 1)
+  return now === 'haiku' ? '' : `it stayed on ${now}`
+})
+
+// Preview.
+await probe('A preview names the model and the time, and that line never reaches Claude', async () => {
+  const h = host([say('Fix the login page.'), say('Fix the login page.')], { store: new Map([['model', 'sonnet']]) })
+  const shown = await h.command('sharpen-preview', 'login page is broken fix it')
+  if (!/\(sonnet, \d+\.\d seconds\)$/.test(shown.text ?? '')) return 'the line is missing'
+  const out = await h.send('login page is broken fix it')
+  return out.text === 'Fix the login page.' ? '' : 'the sent prompt differs from the rewrite'
+})
+await probe('A failed preview also shows the time', async () => {
+  const shown = await host([]).command('sharpen-preview', 'login page is broken fix it')
+  return /No rewrite/.test(shown.text ?? '') && /seconds\)$/.test(shown.text) ? '' : 'it does not'
+})
+
 // Own overhead, without the model's time.
 const h = host(Array(200).fill(say('Reduce orders list load time for 5000 orders. Do not change the design.', [['dont change how it looks', 'Do not change the design']])))
 const long = 'fix the orders page and ' .repeat(330)

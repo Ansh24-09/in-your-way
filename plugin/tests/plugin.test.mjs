@@ -90,9 +90,29 @@ test('/sharpen off and on are remembered', async () => {
   assert.equal((await host.submit(ROUGH)).text, SHARP)
 })
 
+test('/sharpen model switches the model and is remembered', async () => {
+  const host = createHost({ replies: [rewrite(SHARP), rewrite(SHARP)] })
+  assert.match((await host.command('sharpen', 'model sonnet')).text, /sonnet\.$/)
+  await host.submit(ROUGH)
+  assert.equal(host.log.requests[0].model, 'sonnet')
+  assert.match((await host.command('sharpen')).text, /using sonnet/)
+  assert.match((await host.command('sharpen', 'model gpt')).text, /haiku or/)
+  await host.submit(ROUGH)
+  assert.equal(host.log.requests[1].model, 'sonnet')
+  const saved = createHost({ store: { model: 'sonnet' }, replies: [rewrite(SHARP)] })
+  await saved.submit(ROUGH)
+  assert.equal(saved.log.requests[0].model, 'sonnet')
+  const broken = createHost({ deny: { store: true }, replies: [rewrite(SHARP)] })
+  assert.match((await broken.command('sharpen', 'model sonnet')).text, /this session only/)
+  await broken.submit(ROUGH)
+  assert.equal(broken.log.requests[0].model, 'sonnet')
+})
+
 test('/sharpen-preview shows the rewrite', async () => {
   const host = createHost({ replies: [rewrite(SHARP)] })
-  assert.equal((await host.command('sharpen-preview', ROUGH)).text, SHARP)
+  const { text } = await host.command('sharpen-preview', ROUGH)
+  assert.ok(text.startsWith(SHARP + '\n\n'))
+  assert.match(text, /\(haiku, \d+\.\d seconds\)$/)
   assert.match((await host.command('sharpen-preview', ' ')).text, /Usage/)
 })
 

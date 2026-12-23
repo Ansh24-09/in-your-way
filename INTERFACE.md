@@ -1,4 +1,4 @@
-# In Your Way: interface (v0.1.8)
+# In Your Way: interface (v0.1.10)
 
 Form: a Claude Code **mod** (a plugin with a hooks module). Its `prompt.submit` hook can replace the prompt text, which a `UserPromptSubmit` settings hook cannot. Docs: https://code.claude.com/docs/en/plugins/mods/events.md, "Rewrite or add to a prompt". There are no settings hooks and no skills.
 
@@ -17,7 +17,8 @@ It never blocks a prompt. Every failure sends the original.
 
 - Off / on: `/sharpen off`, `/sharpen on` (remembered across sessions). `/sharpen` shows state.
 - Skip once: start with `raw:`. Force once: start with `sharpen:`. A mistyped command such as `/sharpen-I want...` is treated the same way.
-- See a rewrite without sending: `/sharpen-preview <text>`.
+- Choose the rewriting model: `/sharpen model haiku` or `/sharpen model sonnet` (remembered; overrides the `model` option).
+- See a rewrite without sending: `/sharpen-preview <text>`. The last line names the model and the seconds it took.
 - See what was sent: a strip above the prompt box (`AbovePrompt`) shows the rewrite, or why the prompt went out as typed. `/sharpen last` prints both wordings. The app itself may go on showing the message as typed.
 - Options: `auto_sharpen` (true), `model` ("haiku"), `min_words` (3).
 

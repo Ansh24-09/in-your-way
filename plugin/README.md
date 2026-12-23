@@ -20,8 +20,9 @@ It runs in Claude Code: the terminal, the Code tab of the Claude Desktop app, an
 | A normal prompt | It is rewritten, then sent |
 | `raw: ...` | Sent exactly as typed, this once |
 | `sharpen: ...` | Rewritten even if the tool is off or the prompt is short |
-| `/sharpen-preview ...` | Shows the rewrite and sends nothing |
+| `/sharpen-preview ...` | Shows the rewrite and how long it took, and sends nothing |
 | `/sharpen off`, `/sharpen on` | Turns rewriting off or on, and remembers it |
+| `/sharpen model sonnet`, `/sharpen model haiku` | Rewrites more carefully, or faster, and remembers it |
 | `/sharpen last` | Shows your last prompt as typed and as Claude received it |
 | `/sharpen` | Shows whether it is on |
 
@@ -36,7 +37,7 @@ Short replies such as "yes, go ahead", slash commands, and prompts over 8,000 ch
 
 ## Cost and privacy
 
-Each rewrite is one or two extra model calls on your own Claude plan or API key. The call contains your prompt and up to six recent messages, shortened. Nothing goes to any other service. Change the model, or the shortest prompt that is rewritten, in `/config`.
+Each rewrite is one or two extra model calls on your own Claude plan or API key. The call contains your prompt and up to six recent messages, shortened. Nothing goes to any other service. Change the shortest prompt that is rewritten in `/config`.
 
 ## Develop
 
