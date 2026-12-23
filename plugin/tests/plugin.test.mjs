@@ -170,6 +170,8 @@ test('an answer to a numbered list may name the items instead', async () => {
   const answer = 'ok do 2 and 3, skip the first'
   assert.equal((await createHost({ messages, replies: [good] }).submit(answer)).text, good.prompt)
   assert.equal((await createHost({ replies: [good, good] }).submit(answer)).text, answer)
+  const inline = [{ role: 'assistant', text: 'Three options: (1) cache it, (2) add an index, (3) paginate.', toolUses: [] }]
+  assert.equal((await createHost({ messages: inline, replies: [good] }).submit(answer)).text, good.prompt)
   const figure = 'do the second one, load in 2 seconds'
   assert.equal((await createHost({ messages, replies: [good, good] }).submit(figure)).text, figure)
 })

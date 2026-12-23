@@ -33,11 +33,15 @@ export function recentTurns(messages) {
     })
 }
 
-/** The highest number in a numbered list in Claude's last message, or 0. */
+/** The length of a numbered list, "1. ..." or "(1) ...", in Claude's last message, or 0. */
 export function numberedChoices(messages) {
   const last = messages.findLast(message => message.role === 'assistant' && message.text?.trim())
-  const numbers = [...(last?.text ?? '').matchAll(/^[ \t>*-]*(\d{1,2})[*]*[.):]/gm)].map(match => Number(match[1]))
-  return numbers.length > 1 ? Math.max(...numbers) : 0
+  let count = 0
+  for (const [, number] of (last?.text ?? '').matchAll(/(?<![^\s(*>])(\d{1,2})\*{0,2}[.):](?=[\s*])/g)) {
+    // Counting up from 1 tells a list from other numbers in the text
+    if (Number(number) === count + 1) count += 1
+  }
+  return count > 1 ? count : 0
 }
 
 export function buildPrompt({ prose, previews = [], turns = [], attachmentCount = 0, losses = [], unreported = [] }) {
