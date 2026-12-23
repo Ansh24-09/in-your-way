@@ -1,4 +1,4 @@
-# In Your Way: interface (v0.1.2)
+# In Your Way: interface (v0.1.5)
 
 Form: a Claude Code **mod** (a plugin with a hooks module). Its `prompt.submit` hook can replace the prompt text, which a `UserPromptSubmit` settings hook cannot. Docs: https://code.claude.com/docs/en/plugins/mods/events.md, "Rewrite or add to a prompt". There are no settings hooks and no skills.
 
@@ -22,7 +22,7 @@ It never blocks a prompt. Every failure sends the original.
 
 ## Never rewritten
 
-Slash commands; prompts not typed by a person (notifications, schedules, other sessions or plugins); replies made only of words like "yes go ahead"; fewer than `min_words` words; over 8,000 characters after code blocks and pasted text are lifted out. The model may also answer "unchanged".
+Slash commands; prompts not typed by a person (notifications, schedules, other sessions or plugins); messages another app wrapped whole in its own tag; replies made only of words like "yes go ahead"; fewer than `min_words` words; over 8,000 characters after code blocks and pasted text are lifted out. The model may also answer "unchanged".
 
 ## Rewriting model and its instructions
 
@@ -33,7 +33,7 @@ Slash commands; prompts not typed by a person (notifications, schedules, other s
 
 ## Checks on a rewrite
 
-`findLosses(original, rewrite, limits)` in `plugin/hooks/lib/fidelity.js` lists lost literals (paths, files, identifiers, links, numbers, flags, quoted text) and lost limits. `limits` pairs the person's exact words (`said`) with the exact words that carry the limit in the rewrite (`kept`). Quotes are compared without case, apostrophes or punctuation. An entry whose `kept` is not in the rewrite, or is a single short word, is a loss. English prohibitions with no entry of their own come from `findUnreported`. `orders` (a clause that opens with "don't", "must not", "avoid") count as losses. `maybe` ("never", "without ...ing", "should not", "and don't") can also describe a bug, so they cause the one retry, and the second reply is accepted if it still reports none. A limit in another language that the model fails to report is not caught. Plain-letter acronyms are not checked. Losses cause one retry, then the original is sent. Over `1200 + 4 x original` characters is rejected as padding. It cannot detect invented requirements or changed meaning.
+`findLosses(original, rewrite, limits, choiceCount)` in `plugin/hooks/lib/fidelity.js` lists lost literals (paths, files, identifiers, links, numbers, flags, quoted text) and lost limits. `limits` pairs the person's exact words (`said`) with the exact words that carry the limit in the rewrite (`kept`). Quotes are compared without case, apostrophes or punctuation. An entry whose `kept` is not in the rewrite, or is a single short word, is a loss. English prohibitions with no entry of their own come from `findUnreported`. `orders` (a clause that opens with "don't"; "and don't", "never", "should not" or "without" before an action verb such as touch, change or delete; "must not"; "avoid") count as losses. `maybe` (the same words before other verbs, as in "never loads") can also describe a bug, so they cause the one retry, and the second reply is accepted if it still reports none. `choiceCount` is the length of a numbered list in Claude's last message: small numbers that pick from it ("do 2 and 3") may be replaced by the items' names. A limit in another language that the model fails to report is not caught. Plain-letter acronyms are not checked. Losses cause one retry, then the original is sent. Over `1200 + 4 x original` characters is rejected as padding. It cannot detect invented requirements or changed meaning.
 
 ## Run it directly
 

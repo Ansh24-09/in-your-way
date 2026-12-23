@@ -24,13 +24,24 @@ const HISTORY_MESSAGES = 6
 const HISTORY_CHARS = 500
 
 export function recentTurns(messages) {
-  return (Array.isArray(messages) ? messages : [])
+  return messages
     .filter(message => message.text?.trim())
     .slice(-HISTORY_MESSAGES)
     .map(({ role, text }) => {
       const body = text.trim()
       return role + ': ' + (body.length > HISTORY_CHARS ? body.slice(0, HISTORY_CHARS) + ' (cut)' : body)
     })
+}
+
+/** The length of a numbered list, "1. ..." or "(1) ...", in Claude's last message, or 0. */
+export function numberedChoices(messages) {
+  const last = messages.findLast(message => message.role === 'assistant' && message.text?.trim())
+  let count = 0
+  for (const [, number] of (last?.text ?? '').matchAll(/(?<![^\s(*>])(\d{1,2})\*{0,2}[.):](?=[\s*])/g)) {
+    // Counting up from 1 tells a list from other numbers in the text
+    if (Number(number) === count + 1) count += 1
+  }
+  return count > 1 ? count : 0
 }
 
 export function buildPrompt({ prose, previews = [], turns = [], attachmentCount = 0, losses = [], unreported = [] }) {

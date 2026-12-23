@@ -5,9 +5,13 @@ export const FORCE_PREFIX = /^\s*sharpen:[ \t]*/i
 export const MAX_PROSE_CHARS = 8000
 
 // Prompts from these places are a person's own words. Notifications, schedules,
-// other sessions and other plugins are left alone. The desktop app and `claude -p`
-// arrive as "sdk".
-const PERSON_ORIGINS = new Set(['composer', 'bridge', 'sdk'])
+// other sessions and other plugins are left alone. "sdk" covers `claude -p` and apps
+// that embed Claude Code. "human" is how transcripts record a person's message.
+const PERSON_ORIGINS = new Set(['composer', 'bridge', 'sdk', 'human'])
+
+// Another app's message, wrapped whole in a tag of its own, such as <wake>...</wake>.
+// Rewriting it would break what that app sends.
+const ENVELOPE = /^\s*<([a-z][\w-]*)[^>]*>[\s\S]*<\/\1>\s*$/
 
 const REPLY_WORDS = new Set(
   ('yes yeah yep yup no nope nah ok okay k sure fine good great nice cool perfect thanks thank you ' +
@@ -47,6 +51,8 @@ export function decide({ text, command, isMeta, origin, prose = text }, { enable
   if (!bare.trim()) return pass('empty')
   if (prose.length > MAX_PROSE_CHARS) return pass('too-long', bare)
   if (isForced) return { action: 'sharpen', reason: 'forced', text: bare }
+
+  if (ENVELOPE.test(prose)) return pass('envelope')
 
   if (!enabled) return pass('off')
   if (isPlainReply(prose)) return pass('reply')
