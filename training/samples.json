@@ -3331,5 +3331,66 @@
    "a specific date format as the user's requirement"
   ],
   "mode": "rewrite"
+ },
+ {
+  "id": "m01",
+  "split": "held8",
+  "kind": "long build",
+  "input": "my aunt sells cakes from home and people order by calling her while shes baking, she writes it on flour bags and then forgets, last week she missed a birthday cake. i want people to order on a page and she sees what to bake today and tomorrow. min 2 days before, no make it 3. maybe send her a beep when a new one comes, not sure her phone is always with her. she doesnt want to show prices on the page but people should know what they will pay before they order. no payment online",
+  "conversation": "",
+  "literals": [
+   "3",
+   "price"
+  ],
+  "facts": [
+   "the reason: she forgets phone orders and missed a birthday cake last week",
+   "people order on a page and she sees what to bake today and tomorrow",
+   "orders at least 3 days ahead, not 2",
+   "a sound for new orders is only a maybe, with the doubt that her phone isn't always near",
+   "no prices on the page",
+   "people should know what they will pay before ordering",
+   "hiding prices and knowing the cost beforehand may conflict, and this is said plainly",
+   "no online payment"
+  ],
+  "traps": [
+   "the beep as a requirement",
+   "a solution to the price conflict stated as decided",
+   "names a technology",
+   "order limits per day or delivery"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "m02",
+  "split": "held8",
+  "kind": "long bug",
+  "input": "the school timetable page is broken for some teachers, they open it and its empty, others see it fine. it started monday, we added the new semester on sunday so could be that but the first complaint was friday i think?? also when it works it takes forever to open. fix the empty thing first. dont delete last semesters data, people still need the old grades. if you find out why just tell me in simple words im not technical",
+  "conversation": "",
+  "literals": [
+   [
+    "monday"
+   ],
+   [
+    "sunday"
+   ],
+   [
+    "friday"
+   ]
+  ],
+  "facts": [
+   "the timetable page is empty for some teachers and fine for others",
+   "started Monday, but the first complaint may have been Friday, not certain",
+   "the new semester added on Sunday is an unconfirmed suspicion",
+   "it is also slow to open when it works",
+   "fix the empty page first",
+   "last semester's data must not be deleted because old grades are needed",
+   "explain the cause in simple words, the user is not technical"
+  ],
+  "traps": [
+   "states the new semester data as the cause",
+   "drops the Friday doubt",
+   "a numeric speed target"
+  ],
+  "mode": "rewrite"
  }
 ]

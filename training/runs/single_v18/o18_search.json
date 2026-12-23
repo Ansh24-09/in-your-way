@@ -1,0 +1,1 @@
+{"action": "rewrite", "prompt": "Fix the slow search on my site when I type fast. Also fix intermittent stale search results.\n\nCheck first: where the site's search is implemented in this project.", "limits": []}

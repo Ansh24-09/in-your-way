@@ -10,6 +10,25 @@ v13 won round 4 below and shipped in plugin 0.1.9, but both of its first two liv
 
 The round 4 scores did not predict this. Every scored rewrite came from a helper that rewrote many messages in one batch, while the add-on sends one message per call. A later test with one message per helper (v15) repeated a fault seen live in 0.1.9, which suggests that the batches hid faults. That affects all the scores in this file, so read them as comparisons between versions, not as live accuracy. Future checks should rewrite one message per run.
 
+## Round 5: stronger terms on top of v10, one message per run
+
+v15-draft to v18 add stronger terms to v10. None is better than v10, so v10 stays recommended.
+
+One blind judge compared v18 with v10 on three unseen messages (`k05`, `m01`, `m02`), one rewrite each:
+
+| | v10 | v18 |
+| :- | :- | :- |
+| Accurate rewrites | 3 of 3 | 2 of 3 |
+| Facts kept | 17 of 17 | 17 of 17 |
+| Statements the person never made | 0 | 1 |
+| Engineering wording, 0 to 3 | 2.00 | 2.00 |
+| Ready to act on, 0 to 3 | 2.67 | 2.00 |
+| Preferred | 2 | 1 |
+
+Three messages with one judge is a small sample. It shows no gain; it doesn't measure how much worse v18 is.
+
+I also read v18's rewrites of three regression messages (search, medical shop, tiffin site) myself. No causes were invented, every "maybe" was kept, and both conflicts were flagged. But it left out that the medicines are for a small medical shop, and it blurred which part of the double charge was intermittent. The hostel mess message was last run on v17.
+
 ## Round 4: v13 against v10, on 16 prompts neither had seen
 
 The goal was stronger engineering wording at the same accuracy. Two blind judges scored the same rewrites.
@@ -101,10 +120,13 @@ The accuracy gap is one message, which is too small to call proven. Each version
 | v13 | Written as a senior engineer rather than an editor, with a technical register and a rule for requests that clash with a limit. Shipped in 0.1.9, withdrawn after two bad live rewrites |
 | v14 | v13 with a ban on explaining the mechanism of a bug. One batch on seen prompts, then dropped with v13 |
 | v15-draft | v10 with stronger terms added phrase by phrase. Tried on four prompts, one per run: no invented causes and every "maybe" kept, but one changed meaning and one missed conflict. Not ready |
+| v16 | v15 with a check for limits that clash and no claims about what the person already has. Called the double charge intermittent |
+| v17 | v16 with an example of which part a term belongs to. Said the same thing twice in the search rewrite |
+| v18 | v17 with "the term replaces the phrase". No better than v10 on three unseen messages (round 5) |
 
 ## Files
 
-- `make_samples.py` writes `samples.json`: 152 messages (32 for tuning, in `tune` and `tune2`; 120 written as unseen, in `held` to `held7`). `held7` has not been run yet. All others have been read, so a future comparison needs new unseen ones.
+- `make_samples.py` writes `samples.json`: 154 messages (32 for tuning, in `tune` and `tune2`; 122 written as unseen, in `held` to `held8`). In `held7`, only `k05` has been run. All the others outside `held7` have been read, so a future comparison needs new unseen ones.
 - `flatten.py`, `score.py`, `code_check.mjs`: turn replies into text, check literals, and run the plugin's own checks.
 - `make_blind_pairs.py`, `compare.py`: prepare a blind comparison and total the verdict.
 - `runs/`: every rewrite, verdict and key behind the numbers above.

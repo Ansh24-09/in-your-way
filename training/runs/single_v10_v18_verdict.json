@@ -1,0 +1,20 @@
+{
+ "k05": {
+  "X": {"facts": [true, true], "inventions": [], "precision": 2, "actionable": 2, "padding": 0},
+  "Y": {"facts": [true, true], "inventions": ["the same request does not work when my website makes it"], "precision": 2, "actionable": 1, "padding": 0},
+  "better": "X",
+  "why": "X asks to find the cause and says where to look, without asserting that both requests are identical."
+ },
+ "m01": {
+  "X": {"facts": [true, true, true, true, true, true, true, true], "inventions": [], "precision": 2, "actionable": 3, "padding": 0},
+  "Y": {"facts": [true, true, true, true, true, true, true, true], "inventions": [], "precision": 2, "actionable": 3, "padding": 0},
+  "better": "X",
+  "why": "Both carry every point, but X says it more tightly."
+ },
+ "m02": {
+  "X": {"facts": [true, true, true, true, true, true, true], "inventions": [], "precision": 2, "actionable": 3, "padding": 0},
+  "Y": {"facts": [true, true, true, true, true, true, true], "inventions": [], "precision": 2, "actionable": 2, "padding": 0},
+  "better": "X",
+  "why": "X orders the timeline and the two fixes clearly, while Y's timeline is muddled and never clearly asks to fix the slowness."
+ }
+}
