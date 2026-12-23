@@ -5,6 +5,7 @@ A Claude Code add-on that turns a rough prompt into a precise engineering brief 
 | Folder | What it holds |
 | :- | :- |
 | [plugin/](plugin/README.md) | The add-on: how to install and use it |
+| [chat-skill/](chat-skill/sharpen-prompt/SKILL.md) | A skill that does the same rewrite in normal Claude chats |
 | [verifier/](verifier/README.md) | Checks for bugs, failure handling, speed and lost meaning |
 | [training/](training/README.md) | Sample prompts, scoring and the rewriting instructions tried |
 | [INTERFACE.md](INTERFACE.md) | What the add-on promises to do |
@@ -18,6 +19,10 @@ In live previews of the same 7 prompts, 5 of them picked because an earlier vers
 The add-on's own tests pass, using scripted model answers. The verifier reports no failures and one known gap: a lost limit written in a language other than English can go unnoticed if the rewriting model does not report it. Sending a typed prompt straight to Claude was last checked live on an earlier version, in the Code tab of the Claude Mac app.
 
 Version 0.1.9 was withdrawn. In its first two live prompts it invented causes and turned a "maybe" into a requirement. `training/README.md` explains what went wrong and why the test scores missed it.
+
+## Normal Claude chats
+
+The add-on runs only in Claude Code. For normal chats, add `chat-skill/sharpen-prompt/SKILL.md` to Claude as a skill. It does not rewrite every message: it works when you ask, for example "sharpen this: ...". Claude shows the rewritten prompt and then works from it. It has been tried live once, with a good result, and has no automated tests.
 
 ## Run the tests
 
