@@ -6,6 +6,7 @@ A Claude Code add-on that turns a rough prompt into a precise engineering brief 
 | :- | :- |
 | [plugin/](plugin/README.md) | The add-on: how to install and use it |
 | [verifier/](verifier/README.md) | Checks for bugs, failure handling, speed and lost meaning |
+| [training/](training/README.md) | Sample prompts, scoring and the rewriting instructions tried |
 | [INTERFACE.md](INTERFACE.md) | What the add-on promises to do |
 
 ## Status

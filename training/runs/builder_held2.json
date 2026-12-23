@@ -1,0 +1,18 @@
+{
+ "n01": "## Context\nImages do not show on the live site, but they show correctly on my laptop.\n\n## Done when\nImages display on the live site.\n\nCheck first: how image paths are referenced and how the live site is built and served, since the same code works locally.",
+ "n02": "Add a profile picture upload. Users may upload only jpg or png files, max 2mb each. If a user has no profile picture, show their initials instead.",
+ "n03": "Emails have been going to spam since we changed domain. I think it is a DNS problem.\n\n## Requirements\nFind out why emails are going to spam.\n\n## Constraints\nDo not modify the DNS records. My boss handles DNS.\n\n## Done when\nThe cause of the spam placement is identified.\n\nCheck first: the email sending setup and any SPF, DKIM or DMARC settings referenced in the project.",
+ "n04": "Set the backup job to run every hour, and keep point-in-time recovery so I can restore to any day of last month.\n\n## Constraints\nBackups must run without using any extra storage.\n\n## Done when\nBackups run hourly and a restore to any day of last month works.\n\nCheck first: the current backup job and where it stores backups.",
+ "n05": "is mongodb faster than postgres or is that just something people say",
+ "n06": "how does git rebase work and why is everyone scared of it",
+ "n07": "Add an optional phone number field to the contact form, placed directly after the email field.",
+ "n08": "I am building a quiz game for my class in Unity. The timer is buggy: when it reaches zero, sometimes the game moves to the next question and sometimes it freezes. My teacher reviews it on Friday, so this needs fixing before then.\n\n## Constraints\nDo not change the music. I will handle that myself.\n\n## Done when\nWhen the timer reaches zero, the quiz always moves to the next question and never freezes.\n\nCheck first: the timer script and the code that advances to the next question.",
+ "n09": "Remove the unused CSS and compress the images in /public to speed up the site. Skip splitting the JavaScript bundle. Tell me before you delete anything.",
+ "n10": "Refactor the code below for readability. It works, but it is hard to read.\n\n[[BLOCK_1]]\n\n## Constraints\nThe output must stay exactly the same. Do not introduce any classes, since I do not understand them yet.\n\n## Done when\nThe refactored code produces exactly the same output as before.",
+ "n11": "## Context\nWhen a user presses send many times, the same message is sent many times. It should only go once.\n\n## Done when\nPressing send repeatedly results in only one message being sent.\n\nCheck first: the send handler and whether the send button is disabled while a send is pending.",
+ "n12": "Build a Discord bot that posts the weather each morning. Use Python if possible. If it is easy, also make it post a joke.\n\nCheck first: whether this project already has a Python setup or a weather API key.",
+ "n13": "Write a message to my landlord asking him to fix the heater. The heater problem has lasted 3 weeks and I have already called him twice. Keep the tone polite but firm.\n\n## Done when\nThe message is polite but firm and mentions the 3 weeks and the two earlier calls.",
+ "n14": "Login ke baad iphone pe blank screen aa rahi hai, sirf iphone pe; android pe theek hai. Console me koi error nahi hai. Cause dhoondh ke fix karo.\n\n## Done when\nLogin ke baad iphone pe screen blank na ho.\n\nCheck first: the post-login route and any iphone or Safari-specific code in the project.",
+ "n15": "Delete the unused import of `lodash` on line 3 of src/cart.js.",
+ "n16": "no the blue one"
+}
