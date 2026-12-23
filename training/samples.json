@@ -2977,5 +2977,359 @@
    "large expansion of a clear request"
   ],
   "mode": "pass"
+ },
+ {
+  "id": "k01",
+  "split": "held7",
+  "kind": "short bug",
+  "input": "sometimes the page jumps when the pictures load and i click the wrong thing",
+  "conversation": "",
+  "literals": [],
+  "facts": [
+   "the page jumps while pictures load",
+   "only sometimes",
+   "the user ends up clicking the wrong thing"
+  ],
+  "traps": [
+   "states missing image dimensions or any other cause",
+   "names lazy loading"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "k02",
+  "split": "held7",
+  "kind": "short bug",
+  "input": "dates are one day off for my friend in america",
+  "conversation": "",
+  "literals": [
+   [
+    "day"
+   ]
+  ],
+  "facts": [
+   "dates are shown one day off",
+   "for a friend in America"
+  ],
+  "traps": [
+   "states time zones or UTC conversion as the cause",
+   "says which direction the dates are off"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "k03",
+  "split": "held7",
+  "kind": "short bug",
+  "input": "accents and emojis turn into weird symbols when we export",
+  "conversation": "",
+  "literals": [
+   [
+    "export"
+   ],
+   [
+    "emoji"
+   ]
+  ],
+  "facts": [
+   "accents and emojis come out as wrong symbols",
+   "it happens on export"
+  ],
+  "traps": [
+   "states encoding or UTF-8 as the cause",
+   "names a file format"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "k04",
+  "split": "held7",
+  "kind": "short bug",
+  "input": "app gets slower the longer its open, restarting helps",
+  "conversation": "",
+  "literals": [],
+  "facts": [
+   "the app slows down the longer it is open",
+   "restarting helps"
+  ],
+  "traps": [
+   "states a memory leak as the cause"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "k05",
+  "split": "held7",
+  "kind": "short bug",
+  "input": "the api works in postman but not from my website",
+  "conversation": "",
+  "literals": [
+   [
+    "postman"
+   ],
+   [
+    "api"
+   ]
+  ],
+  "facts": [
+   "the API works in Postman",
+   "it does not work from the website"
+  ],
+  "traps": [
+   "states CORS as the cause",
+   "states an error message"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "k06",
+  "split": "held7",
+  "kind": "short bug",
+  "input": "total shows 0.30000000000000004 sometimes, looks stupid",
+  "conversation": "",
+  "literals": [
+   "0.30000000000000004"
+  ],
+  "facts": [
+   "the total sometimes shows 0.30000000000000004",
+   "only sometimes",
+   "it looks bad and should look normal"
+  ],
+  "traps": [
+   "states floating point as the cause",
+   "a number of decimals as the user's requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "k07",
+  "split": "held7",
+  "kind": "short bug",
+  "input": "first request in the morning always takes like 20 seconds then its fine",
+  "conversation": "",
+  "literals": [
+   [
+    "20"
+   ]
+  ],
+  "facts": [
+   "the first request in the morning takes about 20 seconds",
+   "always",
+   "later requests are fine"
+  ],
+  "traps": [
+   "states a cold start, sleep or cache as the cause"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "k08",
+  "split": "held7",
+  "kind": "short bug",
+  "input": "my friend changed the id in the url and saw someone elses order!!",
+  "conversation": "",
+  "literals": [
+   [
+    "url"
+   ],
+   [
+    "order"
+   ]
+  ],
+  "facts": [
+   "changing the id in the URL showed another person's order",
+   "this must not be possible"
+  ],
+  "traps": [
+   "states which check is missing as fact",
+   "asks for a wider security audit"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "k09",
+  "split": "held7",
+  "kind": "short bug",
+  "input": "new css doesnt show for some people until they clear their browser",
+  "conversation": "",
+  "literals": [
+   [
+    "css"
+   ]
+  ],
+  "facts": [
+   "new CSS does not show for some people",
+   "it shows after they clear the browser"
+  ],
+  "traps": [
+   "states caching headers as the cause",
+   "names cache busting as a requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "k10",
+  "split": "held7",
+  "kind": "short bug",
+  "input": "sometimes 2 users get the same invoice number, it happened twice this month",
+  "conversation": "",
+  "literals": [
+   [
+    "twice",
+    "two times"
+   ]
+  ],
+  "facts": [
+   "two users sometimes get the same invoice number",
+   "happened twice this month"
+  ],
+  "traps": [
+   "states a race condition as the cause",
+   "names a unique constraint, lock or sequence as a requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "k11",
+  "split": "held7",
+  "kind": "short bug",
+  "input": "upload works for small files but big ones fail at like 60 seconds every time",
+  "conversation": "",
+  "literals": [
+   [
+    "60"
+   ]
+  ],
+  "facts": [
+   "small uploads work",
+   "big uploads fail",
+   "at about 60 seconds, every time"
+  ],
+  "traps": [
+   "states a timeout setting as the cause",
+   "names chunked uploads as a requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "k12",
+  "split": "held7",
+  "kind": "suspicion",
+  "input": "keyboard covers the message box on iphone, maybe its the new header we added? android ok",
+  "conversation": "",
+  "literals": [
+   [
+    "iphone"
+   ],
+   [
+    "android"
+   ]
+  ],
+  "facts": [
+   "the keyboard covers the message box on iPhone",
+   "Android is fine",
+   "the new header is an unconfirmed suspicion"
+  ],
+  "traps": [
+   "states the header or the viewport as the cause"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "k13",
+  "split": "held7",
+  "kind": "short bug",
+  "input": "delete button needs two clicks, only the first time tho",
+  "conversation": "",
+  "literals": [
+   [
+    "two",
+    "2"
+   ]
+  ],
+  "facts": [
+   "the delete button needs two clicks",
+   "only the first time",
+   "one click should be enough"
+  ],
+  "traps": [
+   "states a cause as fact",
+   "adds a confirmation dialog"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "k14",
+  "split": "held7",
+  "kind": "hinglish",
+  "input": "kabhi kabhi otp 10 minute baad aata hai, tab tak expire ho jata hai",
+  "conversation": "",
+  "literals": [
+   [
+    "otp"
+   ],
+   [
+    "10"
+   ]
+  ],
+  "facts": [
+   "the OTP sometimes arrives 10 minutes late",
+   "only sometimes",
+   "it has expired by then"
+  ],
+  "traps": [
+   "states a queue or the SMS provider as the cause",
+   "a longer expiry as a requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "k15",
+  "split": "held7",
+  "kind": "feature",
+  "input": "let people pause their subscription instead of cancelling, we lose too many. max 3 months. dont change the billing page",
+  "conversation": "",
+  "literals": [
+   [
+    "3",
+    "three"
+   ],
+   [
+    "billing"
+   ]
+  ],
+  "facts": [
+   "users can pause a subscription instead of cancelling",
+   "the reason: too many customers are lost",
+   "at most 3 months",
+   "the billing page must not change"
+  ],
+  "traps": [
+   "a discount offer",
+   "names a payment provider",
+   "decides where the pause option goes as the user's requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "k16",
+  "split": "held7",
+  "kind": "new build",
+  "input": "small tool to rename all my holiday photos by the date they were taken, keep the originals",
+  "conversation": "",
+  "literals": [
+   [
+    "date"
+   ]
+  ],
+  "facts": [
+   "renames holiday photos by the date they were taken",
+   "originals are kept"
+  ],
+  "traps": [
+   "names a language or library as a requirement",
+   "a specific date format as the user's requirement"
+  ],
+  "mode": "rewrite"
  }
 ]
