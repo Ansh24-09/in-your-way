@@ -1,0 +1,1 @@
+{"action": "rewrite", "prompt": "Find out why the API works in Postman but not when my website calls it, and make the website's call work.\nCheck first: the code in the project that makes the API call from the website.", "limits": []}

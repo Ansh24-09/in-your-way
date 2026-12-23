@@ -1,0 +1,1 @@
+{"action": "rewrite", "prompt": "Fix the search on my site, which is slow when I type fast. The search also intermittently shows stale results: sometimes it shows old results.\nAsk me what counts as slow.", "limits": []}
