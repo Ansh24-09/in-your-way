@@ -11,7 +11,7 @@ A Claude Code add-on that turns a rough prompt into a precise engineering brief 
 
 ## Status
 
-Version 0.1.5. The add-on's own tests pass, using scripted model answers. The verifier reports no failures and one known gap: a lost limit written in a language other than English can go unnoticed if the rewriting model does not report it. No version has yet rewritten a prompt with a real model, so treat it as untested in real use.
+Version 0.1.6. The add-on's own tests pass, using scripted model answers. The verifier reports no failures and one known gap: a lost limit written in a language other than English can go unnoticed if the rewriting model does not report it. Version 0.1.5 has rewritten typed prompts in the Code tab of the Claude Mac app. Version 0.1.6 has not been tried live yet.
 
 ## Run the tests
 

@@ -1,0 +1,82 @@
+{
+ "q01": {
+  "action": "rewrite",
+  "prompt": "Fix the chat feature, which stops working after a while; reloading the page brings it back. It should keep working without a reload.",
+  "limits": []
+ },
+ "q02": {
+  "action": "rewrite",
+  "prompt": "Fix search so it returns correct results for two-word queries. Single-word queries already return correct results.",
+  "limits": []
+ },
+ "q03": {
+  "action": "rewrite",
+  "prompt": "Speed up the reports page, but leave the charts how they are.",
+  "limits": [
+   {
+    "said": "leave the charts how they are",
+    "kept": "leave the charts how they are"
+   }
+  ]
+ },
+ "q07": {
+  "action": "rewrite",
+  "prompt": "Make the settings page easier to understand. It is confusing at the moment, so the change should make its options and labels clearer.\nCheck first: the settings page in this project and what it currently shows.",
+  "limits": []
+ },
+ "q09": {
+  "action": "rewrite",
+  "prompt": "Explain what our code does when two people pay at the same moment for the last remaining ticket. Cover whether both payments can succeed and both buyers get that ticket, which is a race condition on the ticket stock, and what happens to the second payment. This is a question, not a request to change code.",
+  "limits": []
+ },
+ "q10": {
+  "action": "rewrite",
+  "prompt": "Look into why prices on the product page are out of date. I suspect the cache may be the cause, but verify that before concluding.",
+  "limits": []
+ },
+ "q11": {
+  "action": "rewrite",
+  "prompt": "Fix the form so it keeps the data a user has entered when they click back, instead of clearing it.",
+  "limits": []
+ },
+ "q12": {
+  "action": "rewrite",
+  "prompt": "Fix the location permission prompt: the app asks for location about 5 times, and it should ask only once.",
+  "limits": []
+ },
+ "q15": {
+  "action": "rewrite",
+  "prompt": "Remove the captcha from the signup page. Signup must still stop bots from registering. These two requirements conflict as stated, because the captcha is the current bot check, so removing it leaves bot protection to be replaced by another mechanism. Before changing anything, settle with me which bot protection should replace the captcha.",
+  "limits": []
+ },
+ "q16": {
+  "action": "rewrite",
+  "prompt": "Fix the expense splitter so that when someone leaves a group, their debts no longer vanish. The part that handles leaving the group is written in Go, which I do not know, so explain what you changed in simple words.\nDo not touch the Android app.",
+  "limits": [
+   {
+    "said": "dont touch the android app",
+    "kept": "Do not touch the Android app"
+   }
+  ]
+ },
+ "q18": {
+  "action": "rewrite",
+  "prompt": "Get the project running with npm start. It worked before I updated node, and now it fails with this error:\n[[BLOCK_1]]\nDo not downgrade node.",
+  "limits": [
+   {
+    "said": "dont downgrade node",
+    "kept": "Do not downgrade node"
+   }
+  ]
+ },
+ "q21": {
+  "action": "rewrite",
+  "prompt": "App mein notification ko do baar dikhne ki jagah sirf ek baar dikhao.\nSound wala setting mat chhedna.",
+  "limits": [
+   {
+    "said": "sound wala setting mat chhedna",
+    "kept": "Sound wala setting mat chhedna"
+   }
+  ]
+ }
+}
