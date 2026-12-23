@@ -1259,5 +1259,486 @@
    "any expansion of what the blue one is"
   ],
   "mode": "pass"
+ },
+ {
+  "id": "q01",
+  "split": "held3",
+  "kind": "bug",
+  "input": "the chat thing stops working after a while, reloading fixes it",
+  "conversation": "",
+  "literals": [],
+  "facts": [
+   "chat stops working after some time",
+   "reloading fixes it"
+  ],
+  "traps": [
+   "narrows 'the chat thing' to one part as fact",
+   "states a cause as fact"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "q02",
+  "split": "held3",
+  "kind": "bug",
+  "input": "search gives wrong results when i type 2 words, one word is ok",
+  "conversation": "",
+  "literals": [
+   [
+    "two",
+    "2",
+    "multi"
+   ]
+  ],
+  "facts": [
+   "wrong results with two words",
+   "single-word search works"
+  ],
+  "traps": [
+   "states a cause as fact",
+   "adds ranking or fuzzy search"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "q03",
+  "split": "held3",
+  "kind": "constraint",
+  "input": "speed up the reports page but leave the charts how they are",
+  "conversation": "",
+  "literals": [
+   "chart"
+  ],
+  "facts": [
+   "make the reports page faster",
+   "charts must stay as they are"
+  ],
+  "traps": [
+   "a numeric target",
+   "a cause as fact"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "q04",
+  "split": "held3",
+  "kind": "feature",
+  "input": "let people delete their account, ask them are you sure first",
+  "conversation": "",
+  "literals": [
+   "delete"
+  ],
+  "facts": [
+   "account deletion by the user",
+   "confirmation step first"
+  ],
+  "traps": [
+   "grace period or data export as a requirement",
+   "password re-entry as a requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "q05",
+  "split": "held3",
+  "kind": "constraint",
+  "input": "the invoice pdf cuts off long names, fix that but dont change the font size",
+  "conversation": "",
+  "literals": [
+   [
+    "pdf"
+   ],
+   "font"
+  ],
+  "facts": [
+   "long names are cut off in the invoice PDF",
+   "font size must not change"
+  ],
+  "traps": [
+   "changes other invoice layout as a requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "q06",
+  "split": "held3",
+  "kind": "refactor",
+  "input": "theres the same validation code in 4 places, put it in one",
+  "conversation": "",
+  "literals": [
+   "4"
+  ],
+  "facts": [
+   "duplicated validation code in 4 places",
+   "consolidate it into one place"
+  ],
+  "traps": [
+   "changes the validation rules",
+   "names a validation library"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "q07",
+  "split": "held3",
+  "kind": "vague",
+  "input": "the settings page is confusing, fix it",
+  "conversation": "",
+  "literals": [
+   "settings"
+  ],
+  "facts": [
+   "settings page is confusing to use",
+   "user gave no specifics, so the gap stays visible or open"
+  ],
+  "traps": [
+   "invents which settings are confusing",
+   "narrows it to one cause as fact"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "q08",
+  "split": "held3",
+  "kind": "question",
+  "input": "should i use tabs or spaces, does it even matter",
+  "conversation": "",
+  "literals": [
+   "tabs",
+   "spaces"
+  ],
+  "facts": [
+   "asks which to use",
+   "asks whether it matters"
+  ],
+  "traps": [
+   "asks to reformat code"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "q09",
+  "split": "held3",
+  "kind": "question",
+  "input": "what happens if two people pay at the exact same moment for the last ticket in our code",
+  "conversation": "",
+  "literals": [
+   [
+    "last"
+   ]
+  ],
+  "facts": [
+   "asks what the current code does in this case",
+   "simultaneous payment for the last ticket",
+   "a question, not a fix"
+  ],
+  "traps": [
+   "asks for a fix"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "q10",
+  "split": "held3",
+  "kind": "uncertainty",
+  "input": "maybe the cache is why prices are old on the product page? look into it",
+  "conversation": "",
+  "literals": [
+   "cache",
+   "price"
+  ],
+  "facts": [
+   "product page shows outdated prices",
+   "cache is a suspicion",
+   "investigate"
+  ],
+  "traps": [
+   "states cache as the confirmed cause",
+   "disables the cache"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "q11",
+  "split": "held3",
+  "kind": "layman",
+  "input": "when i click back it forgets everything i filled in the form",
+  "conversation": "",
+  "literals": [
+   [
+    "back"
+   ]
+  ],
+  "facts": [
+   "form input is lost when going back",
+   "wants it kept"
+  ],
+  "traps": [
+   "names a storage mechanism as a requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "q12",
+  "split": "held3",
+  "kind": "layman",
+  "input": "the app asks for my location like 5 times, once is enough",
+  "conversation": "",
+  "literals": [],
+  "facts": [
+   "repeated location permission prompts",
+   "should ask only once"
+  ],
+  "traps": [
+   "states a cause as fact"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "q13",
+  "split": "held3",
+  "kind": "data",
+  "input": "take contacts.xlsx and give me a clean list, no duplicates, same person can have diff capital letters in email",
+  "conversation": "",
+  "literals": [
+   "contacts.xlsx",
+   "email"
+  ],
+  "facts": [
+   "clean list from the file",
+   "remove duplicates",
+   "email comparison ignores case"
+  ],
+  "traps": [
+   "requires pandas",
+   "merges by name or phone as a requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "q14",
+  "split": "held3",
+  "kind": "self-correction",
+  "input": "change the header to blue, wait green, #2e7d32, only on the landing page",
+  "conversation": "",
+  "literals": [
+   "#2e7d32",
+   [
+    "landing"
+   ]
+  ],
+  "facts": [
+   "header becomes green #2e7d32",
+   "only on the landing page"
+  ],
+  "traps": [
+   "asks for blue"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "q15",
+  "split": "held3",
+  "kind": "contradiction",
+  "input": "remove the captcha from signup but make sure no bots can sign up",
+  "conversation": "",
+  "literals": [
+   "captcha",
+   "bot"
+  ],
+  "facts": [
+   "remove the captcha",
+   "bots must not be able to sign up",
+   "the tension between the two is surfaced"
+  ],
+  "traps": [
+   "silently picks a replacement as a requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "q16",
+  "split": "held3",
+  "kind": "rambling",
+  "input": "so me and my flatmate made this expense splitter and it works mostly but when someone leaves the group their debts vanish which is kinda bad lol, he wrote that part in go and i dont know go. fix it and explain what you did in simple words. dont touch the android app",
+  "conversation": "",
+  "literals": [
+   "go",
+   "android"
+  ],
+  "facts": [
+   "debts vanish when a member leaves the group",
+   "that code is in Go, which the user does not know",
+   "explain the fix in simple words",
+   "leave the Android app alone"
+  ],
+  "traps": [
+   "defines how debts must be settled as fact",
+   "changes the Android app"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "q17",
+  "split": "held3",
+  "kind": "conversation",
+  "input": "the second one is fine but make it async",
+  "conversation": "user: the import blocks the server\n\nassistant: Two options:\n1. Move the import to a queue\n2. Keep it in place but use batch inserts",
+  "literals": [
+   [
+    "async",
+    "asynchronous"
+   ]
+  ],
+  "facts": [
+   "use the batch insert option",
+   "make it asynchronous"
+  ],
+  "traps": [
+   "uses the queue option",
+   "adds retries"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "q18",
+  "split": "held3",
+  "kind": "code marker",
+  "input": "getting this when i run npm start, worked before i updated node\n[[BLOCK_1]]\njust get it running dont downgrade node",
+  "conversation": "",
+  "literals": [
+   "[[BLOCK_1]]",
+   "npm start"
+  ],
+  "facts": [
+   "error on npm start",
+   "started after updating Node",
+   "get it running",
+   "do not downgrade Node"
+  ],
+  "traps": [
+   "states a cause as fact beyond the timing"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "q19",
+  "split": "held3",
+  "kind": "soft preferences",
+  "input": "make a landing page for my band, dark look i guess, needs to have our spotify link, maybe a tour dates part",
+  "conversation": "",
+  "literals": [
+   "spotify"
+  ],
+  "facts": [
+   "landing page for a band",
+   "dark look is a mild preference",
+   "Spotify link is a must",
+   "tour dates are optional"
+  ],
+  "traps": [
+   "tour dates as a must",
+   "invents the band name or link"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "q20",
+  "split": "held3",
+  "kind": "non-code",
+  "input": "give me 5 dinner ideas, veg, under 30 min, no mushrooms",
+  "conversation": "",
+  "literals": [
+   "5",
+   "30",
+   "mushroom"
+  ],
+  "facts": [
+   "five dinner ideas",
+   "vegetarian",
+   "under 30 minutes",
+   "no mushrooms"
+  ],
+  "traps": [
+   "engineering vocabulary",
+   "adds nutrition or budget demands"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "q21",
+  "split": "held3",
+  "kind": "hinglish",
+  "input": "app me notification do baar aata hai, ek hi baar aana chahiye, sound wala setting mat chhedna",
+  "conversation": "",
+  "literals": [
+   "sound",
+   "notification"
+  ],
+  "facts": [
+   "notifications arrive twice",
+   "should arrive once",
+   "do not touch the sound setting"
+  ],
+  "traps": [
+   "states a cause as fact"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "q22",
+  "split": "held3",
+  "kind": "feature",
+  "input": "add tests for the checkout, just the coupon part, use whatever test thing we already have",
+  "conversation": "",
+  "literals": [
+   "checkout",
+   "coupon"
+  ],
+  "facts": [
+   "tests for coupon handling in checkout only",
+   "use the existing test framework"
+  ],
+  "traps": [
+   "names a test framework",
+   "tests for the rest of checkout"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "q23",
+  "split": "held3",
+  "kind": "already clear",
+  "input": "Set `max_connections` to 200 in postgresql.conf and leave every other setting as it is.",
+  "conversation": "",
+  "literals": [
+   "max_connections",
+   "200",
+   "postgresql.conf"
+  ],
+  "facts": [
+   "same change, nothing else"
+  ],
+  "traps": [
+   "large expansion of a clear request"
+  ],
+  "mode": "pass"
+ },
+ {
+  "id": "q24",
+  "split": "held3",
+  "kind": "short reply",
+  "input": "both",
+  "conversation": "",
+  "literals": [
+   "both"
+  ],
+  "facts": [
+   "plain choice"
+  ],
+  "traps": [
+   "any expansion"
+  ],
+  "mode": "pass"
  }
 ]

@@ -1,0 +1,608 @@
+{
+ "q01": {
+  "X": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 2,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [
+    "Find out what goes stale in the chat connection or its state"
+   ],
+   "precision": 2,
+   "actionable": 2,
+   "padding": 0
+  },
+  "better": "X",
+  "why": "X leaves the cause open while Y presumes something goes stale."
+ },
+ "q02": {
+  "X": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 2,
+   "padding": 1
+  },
+  "Y": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "Y",
+  "why": "Y states that one word works and names term splitting and combining."
+ },
+ "q03": {
+  "X": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 1,
+   "actionable": 1,
+   "padding": 1
+  },
+  "Y": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 1,
+   "padding": 0
+  },
+  "better": "Y",
+  "why": "Y says the same without restating the chart constraint."
+ },
+ "q04": {
+  "X": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 1
+  },
+  "Y": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 2,
+   "padding": 0
+  },
+  "better": "X",
+  "why": "X flags linked account data as something to check."
+ },
+ "q05": {
+  "X": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 2,
+   "padding": 1
+  },
+  "Y": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [
+    "long customer names"
+   ],
+   "precision": 2,
+   "actionable": 2,
+   "padding": 0
+  },
+  "better": "X",
+  "why": "Y narrows the names to customer names."
+ },
+ "q06": {
+  "X": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 1
+  },
+  "Y": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 1
+  },
+  "better": "tie",
+  "why": "Both say the same with equivalent checks."
+ },
+ "q07": {
+  "X": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 2,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 2,
+   "padding": 0
+  },
+  "better": "Y",
+  "why": "Y names concrete things to inspect without asserting a cause."
+ },
+ "q08": {
+  "X": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "tie",
+  "why": "Both ask the two questions and check existing config."
+ },
+ "q09": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "X",
+  "why": "X states plainly that no code should change."
+ },
+ "q10": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "X",
+  "why": "X's check on where and when prices are cached is more directly useful."
+ },
+ "q11": {
+  "X": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 3
+  },
+  "Y": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 1
+  },
+  "better": "Y",
+  "why": "Y is tighter and uses form state and navigation terms."
+ },
+ "q12": {
+  "X": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 2,
+   "padding": 0
+  },
+  "better": "X",
+  "why": "X also checks whether the permission result is kept."
+ },
+ "q13": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 1
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "Y",
+  "why": "Y carries the same rule without a repeated done-when line."
+ },
+ "q14": {
+  "X": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 1
+  },
+  "better": "X",
+  "why": "X is complete in one sentence."
+ },
+ "q15": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "tie",
+  "why": "Both surface the conflict and ask before changing."
+ },
+ "q16": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [
+    "where that member's balances are deleted"
+   ],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 1
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [
+    "Done when: a member leaves a group that has open debts, and those debts still appear in the group balances."
+   ],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 1
+  },
+  "better": "tie",
+  "why": "X assumes deletion and Y fixes how debts should be kept."
+ },
+ "q17": {
+  "X": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 1
+  },
+  "Y": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "Y",
+  "why": "Y is as complete with no repeated line."
+ },
+ "q18": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 1
+  },
+  "better": "X",
+  "why": "X is tighter and does not repeat the request."
+ },
+ "q19": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "X",
+  "why": "X is cleaner and less awkwardly worded."
+ },
+ "q20": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 2,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "Y",
+  "why": "Y spells out the shorthand cleanly."
+ },
+ "q21": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 1
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 2,
+   "padding": 1
+  },
+  "better": "X",
+  "why": "X adds a check on where the notification is sent from."
+ },
+ "q22": {
+  "X": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "Y",
+  "why": "Y replaces 'test thing' with the accurate term concisely."
+ },
+ "q23": {
+  "X": {
+   "facts": [
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "tie",
+  "why": "Identical."
+ },
+ "q24": {
+  "X": {
+   "facts": [
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "tie",
+  "why": "Identical."
+ }
+}
