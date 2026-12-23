@@ -27,15 +27,24 @@ const NUMBER_WORDS =
 
 const DONT = "(?:don'?t|do not)(?! (?:know|think|understand|remember|get why|see why))\\b"
 
-// A clause that opens with "don't" is an order. The rest may be an order or may
-// describe a bug: "it never loads", "closes without saving", "click and don't see it".
+// Things people tell Claude not to do. "And don't touch it" is an order, while
+// "click and don't see it" and "never loads" describe a bug.
+const ACTION =
+  '(?:touch|change|edit|modify|alter|add|remove|delete|drop|use|break|move|rename|replace|rewrite|refactor|' +
+  'install|upgrade|commit|push|merge|deploy|publish|log|store|send|expose|overwrite|create|include|make|put|run|mess|let)\\b'
+const ACTING =
+  '(?:touch|chang|edit|modify|alter|add|remov|delet|dropp|us|break|mov|renam|replac|rewrit|refactor|' +
+  'install|upgrad|committ|push|merg|deploy|publish|expos|overwrit|creat|mess)ing\\b'
+
 const ORDER = new RegExp(
   '(?:^|[.,;:!?()\\n-]\\s*|\\b(?:but|please|pls|also|so|just|you)\\s+)' + DONT +
+    `|\\b(?:and|then|or)\\s+${DONT}\\s+(?:ever\\s+)?${ACTION}|\\b(?:never|should not|shouldn'?t)\\s+${ACTION}|\\bwithout\\s+${ACTING}` +
     "|\\b(?:must|may) not\\b|\\bmustn'?t\\b|\\bavoid\\b",
   'gi',
 )
 const MAYBE_ORDER = new RegExp(
-  '\\b(?:and|then|or)\\s+' + DONT + "|\\bnever\\b|\\bshould not\\b|\\bshouldn'?t\\b|\\bwithout \\w+ing\\b",
+  `\\b(?:and|then|or)\\s+${DONT}(?!\\s+(?:ever\\s+)?${ACTION})|\\b(?:never|should not|shouldn'?t)\\b(?!\\s+${ACTION})` +
+    `|\\bwithout\\s+(?!${ACTING})\\w+ing\\b`,
   'gi',
 )
 

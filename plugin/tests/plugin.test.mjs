@@ -26,6 +26,7 @@ const untouched = [
   ['a slash command', '/review the whole diff now', { command: { name: 'review', args: '' } }],
   ['a notification', ROUGH, { origin: { kind: 'task-notification' } }],
   ['another plugin', ROUGH, { origin: { kind: 'plugin', name: 'x' } }],
+  ['a message wrapped by another app', '<wake reason="x">\n' + ROUGH + '\n</wake>', {}],
   ['a hidden prompt', ROUGH, { isMeta: true }],
   ['a huge prompt', 'word '.repeat(5000), {}],
 ]
@@ -134,9 +135,22 @@ test('lost limits are caught', () => {
   const two = "tidy the page, don't touch the css and don't rename files"
   const css = { said: "don't touch the css", kept: 'Leave the CSS as is' }
   assert.equal(findLosses(css.said, 'Fix the css', [{ said: css.said, kept: 'the' }]).length, 1)
-  assert.deepEqual(findUnreported(two, [css]), { orders: [], maybe: ["and don't rename files"] })
-  assert.equal(findUnreported(two, [{ said: two, kept: css.kept }]).maybe.length, 1)
+  assert.deepEqual(findUnreported(two, [css]), { orders: ["and don't rename files"], maybe: [] })
+  assert.equal(findUnreported(two, [{ said: two, kept: css.kept }]).orders.length, 1)
   assert.equal(findUnreported("don't touch the css", []).orders.length, 1)
+  for (const [text, orders, maybe] of [
+    ['fix the login page and don\'t touch the database', 1, 0],
+    ['never log passwords', 1, 0],
+    ['fix the login page, it should not use cookies', 1, 0],
+    ["it shouldn't crash", 0, 1],
+    ['speed it up without changing the api', 1, 0],
+    ["i click it and don't see anything", 0, 1],
+    ['the page never loads', 0, 1],
+    ['it closes without saving my text', 0, 1],
+  ]) {
+    const found = findUnreported(text, [])
+    assert.deepEqual([found.orders.length, found.maybe.length], [orders, maybe], text)
+  }
   for (const [text, limits] of [['fix it.dont touch the css', [css]], ["it breaks, don't know why", []]]) {
     assert.deepEqual(findUnreported(text, limits), { orders: [], maybe: [] })
   }
