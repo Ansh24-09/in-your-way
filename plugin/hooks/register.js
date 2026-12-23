@@ -2,7 +2,7 @@ import { lift, preview, restore, wordsOnly } from './lib/blocks.js'
 import { FORCE_PREFIX, decide } from './lib/decide.js'
 import { findLosses, findUnreported } from './lib/fidelity.js'
 import {
-  SCHEMA, buildPrompt, isBloated, originalNote, readReply, recentTurns,
+  SCHEMA, buildPrompt, isBloated, numberedChoices, originalNote, readReply, recentTurns,
 } from './lib/rewrite.js'
 
 const FIRST_TRY_MS = 20000
@@ -35,9 +35,10 @@ async function isEnabled($, options, session) {
   return options.auto_sharpen !== false
 }
 
-async function readTurns($) {
+async function readMessages($) {
   try {
-    return recentTurns(await $.session.messages())
+    const messages = await $.session.messages()
+    return Array.isArray(messages) ? messages : []
   } catch {
     return []
   }
@@ -57,7 +58,9 @@ async function sharpen($, text, { model, attachmentCount }) {
   if (!system) return { status: 'failed', reason: 'no-instructions' }
   const { prose, blocks } = lift(text)
   const words = wordsOnly(prose, blocks)
-  const turns = await readTurns($)
+  const messages = await readMessages($)
+  const turns = recentTurns(messages)
+  const choiceCount = numberedChoices(messages)
   const previews = blocks.map(preview)
   let losses = []
   let unreported = []
@@ -86,7 +89,7 @@ async function sharpen($, text, { model, attachmentCount }) {
     if (isBloated(prose, reply.prompt)) return { status: 'failed', reason: 'bloated' }
 
     const { orders, maybe } = findUnreported(words, reply.limits)
-    losses = [...findLosses(words, reply.prompt, reply.limits), ...orders]
+    losses = [...findLosses(words, reply.prompt, reply.limits, choiceCount), ...orders]
     unreported = maybe
     // Asked twice, the model stands by its reading that nothing was forbidden there
     if (losses.length === 0 && (unreported.length === 0 || isRetry)) {

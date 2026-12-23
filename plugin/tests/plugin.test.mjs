@@ -164,6 +164,16 @@ test('an unreported "never" costs one retry, then the rewrite is accepted', asyn
   assert.match(host.log.requests[1].prompt, /reported no limit[\s\S]*never loads/)
 })
 
+test('an answer to a numbered list may name the items instead', async () => {
+  const messages = [{ role: 'assistant', text: 'Options:\n1. Cache it\n2. Add an index\n3. Paginate', toolUses: [] }]
+  const good = rewrite('Add the index and paginate. Do not add caching.', [{ said: 'skip the first', kept: 'Do not add caching' }])
+  const answer = 'ok do 2 and 3, skip the first'
+  assert.equal((await createHost({ messages, replies: [good] }).submit(answer)).text, good.prompt)
+  assert.equal((await createHost({ replies: [good, good] }).submit(answer)).text, answer)
+  const figure = 'do the second one, load in 2 seconds'
+  assert.equal((await createHost({ messages, replies: [good, good] }).submit(figure)).text, figure)
+})
+
 test('code with no words around it is sent as typed', async () => {
   const text = '```\na\n```\n```\nb\n```\n```\nc\n```'
   const host = createHost({ replies: [rewrite('WRONG')] })

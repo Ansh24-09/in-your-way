@@ -69,9 +69,20 @@ function numbers(text) {
   return new Set(plain.match(NUMBER) ?? [])
 }
 
-function lostNumbers(original, rewrite) {
+// "Do 2 and 3" may answer a numbered list, and a good rewrite then names the items.
+// "2 seconds" or "3 users" still counts as a figure to keep.
+const FOLLOWS_AS_CHOICE = /^\s*(?:$|[.,;:!?)&+\n-]|(?:and|or|but|then|first|please|skip|only|too|also|not|don'?t|is|are|looks?|sounds?)\b)/i
+
+function isChoice(number, text, choiceCount) {
+  if (!/^\d+$/.test(number) || Number(number) < 1 || Number(number) > choiceCount) return false
+  const uses = [...text.matchAll(new RegExp('(?<![\\w.])' + number + '(?![\\d.]\\d|\\d)', 'g'))]
+  return uses.every(use => FOLLOWS_AS_CHOICE.test(text.slice(use.index + number.length)))
+}
+
+function lostNumbers(original, rewrite, choiceCount) {
   const kept = numbers(rewrite)
   return [...numbers(original)].filter(number => {
+    if (isChoice(number, original, choiceCount)) return false
     const word = NUMBER_WORDS[Number(number)]
     const isSpelled = word !== undefined && new RegExp('\\b' + word + '\\b', 'i').test(rewrite)
     return !kept.has(number) && !isSpelled
@@ -125,15 +136,18 @@ export function findUnreported(original, limits) {
   return { orders: missing(ORDER), maybe: missing(MAYBE_ORDER) }
 }
 
-/** Returns what the rewrite lost, as short descriptions. Empty means it passed. */
-export function findLosses(original, rewrite, limits = []) {
+/**
+ * Returns what the rewrite lost, as short descriptions. Empty means it passed.
+ * `choiceCount` is the length of a numbered list the message may be answering.
+ */
+export function findLosses(original, rewrite, limits = [], choiceCount = 0) {
   const before = straighten(original)
   const after = straighten(rewrite)
   const afterLower = after.toLowerCase()
   return [
     ...new Set([
       ...literals(before).filter(item => !afterLower.includes(item.toLowerCase())),
-      ...lostNumbers(before, after),
+      ...lostNumbers(before, after, choiceCount),
       ...lostLimits(before, after, limits),
     ]),
   ]
