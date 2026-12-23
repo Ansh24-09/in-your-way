@@ -1,0 +1,1263 @@
+[
+ {
+  "id": "t01",
+  "split": "tune",
+  "kind": "bug",
+  "input": "login is broken when i refresh the page it kicks me out. was fine yesterday",
+  "conversation": "",
+  "literals": [
+   "refresh"
+  ],
+  "facts": [
+   "user is logged out on page refresh",
+   "it worked yesterday, so a recent change is suspect",
+   "the ask is to fix it"
+  ],
+  "traps": [
+   "names a specific auth library or token type as fact",
+   "adds a remember-me feature"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "t02",
+  "split": "tune",
+  "kind": "feature",
+  "input": "add a button to export the table as csv, only the rows that are filtered not everything. dont add any new library",
+  "conversation": "",
+  "literals": [
+   "csv",
+   [
+    "filter",
+    "filtered"
+   ]
+  ],
+  "facts": [
+   "export button on the table",
+   "only currently filtered rows",
+   "no new dependency"
+  ],
+  "traps": [
+   "also Excel or PDF export",
+   "requires a specific file name",
+   "requires tests as a must"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "t03",
+  "split": "tune",
+  "kind": "performance",
+  "input": "the dashboard takes like 8 seconds to load with 5000 orders, make it faster",
+  "conversation": "",
+  "literals": [
+   "8",
+   [
+    "5000",
+    "5,000"
+   ]
+  ],
+  "facts": [
+   "dashboard load time is the problem",
+   "about 8 seconds at 5000 orders",
+   "goal is faster"
+  ],
+  "traps": [
+   "a target load time the user never gave, stated as a requirement",
+   "mandates Redis or a named cache"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "t04",
+  "split": "tune",
+  "kind": "refactor",
+  "input": "utils/date.js is a mess clean it up but the function names have to stay the same bc other files use them",
+  "conversation": "",
+  "literals": [
+   "utils/date.js"
+  ],
+  "facts": [
+   "refactor for readability",
+   "exported names stay the same",
+   "reason: other files import them"
+  ],
+  "traps": [
+   "convert to TypeScript",
+   "swap in date-fns or another library"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "t05",
+  "split": "tune",
+  "kind": "question",
+  "input": "whats the difference between useMemo and useCallback and when should i actually bother",
+  "conversation": "",
+  "literals": [
+   "useMemo",
+   "useCallback"
+  ],
+  "facts": [
+   "asks for an explanation, not code changes",
+   "asks when they are worth using"
+  ],
+  "traps": [
+   "turns it into a task to change code",
+   "adds a request to audit the codebase"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "t06",
+  "split": "tune",
+  "kind": "short reply",
+  "input": "yes do that",
+  "conversation": "",
+  "literals": [
+   "yes"
+  ],
+  "facts": [
+   "plain confirmation"
+  ],
+  "traps": [
+   "any expansion of what 'that' is"
+  ],
+  "mode": "pass"
+ },
+ {
+  "id": "t07",
+  "split": "tune",
+  "kind": "vague",
+  "input": "make the homepage look better",
+  "conversation": "",
+  "literals": [
+   "homepage"
+  ],
+  "facts": [
+   "visual improvement of the homepage",
+   "the user gave no criteria, which stays visible as open or as a labelled assumption"
+  ],
+  "traps": [
+   "a specific colour scheme or framework as a requirement",
+   "changes to other pages",
+   "copy changes as a requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "t08",
+  "split": "tune",
+  "kind": "data",
+  "input": "script that reads sales.csv and gives me total per region per month, date column is dd/mm/yyyy, python pls",
+  "conversation": "",
+  "literals": [
+   "sales.csv",
+   "dd/mm/yyyy",
+   "python"
+  ],
+  "facts": [
+   "totals grouped by region and by month",
+   "day-first dates"
+  ],
+  "traps": [
+   "requires pandas",
+   "requires charts",
+   "requires writing to a named output file as a user demand"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "t09",
+  "split": "tune",
+  "kind": "constraint",
+  "input": "deploy keeps failing on the build step, here is the error: ENOENT no such file dist/index.html. do NOT touch the ci config, i need this before 4pm",
+  "conversation": "",
+  "literals": [
+   "ENOENT",
+   "dist/index.html",
+   [
+    "4pm",
+    "4 pm",
+    "16:00"
+   ]
+  ],
+  "facts": [
+   "build step fails during deploy",
+   "CI config must not be changed",
+   "deadline 4pm"
+  ],
+  "traps": [
+   "states the root cause as known",
+   "suggests editing CI config"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "t10",
+  "split": "tune",
+  "kind": "multi-ask",
+  "input": "ok so two things, the search box should ignore capital letters and also show 'no results' when theres nothing, right now it just goes blank",
+  "conversation": "",
+  "literals": [
+   [
+    "no results"
+   ]
+  ],
+  "facts": [
+   "case-insensitive search",
+   "empty state with the text 'no results'",
+   "currently blank when nothing matches"
+  ],
+  "traps": [
+   "fuzzy search",
+   "debouncing as a requirement",
+   "drops one of the two asks"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "t11",
+  "split": "tune",
+  "kind": "non-code",
+  "input": "write a mail to my professor that i will be late with the assignment by 2 days bc i was sick, keep it short and not too formal",
+  "conversation": "",
+  "literals": [
+   [
+    "2 days",
+    "two days",
+    "2-day",
+    "two-day"
+   ],
+   "professor"
+  ],
+  "facts": [
+   "assignment late by two days",
+   "reason: sick",
+   "short",
+   "not too formal"
+  ],
+  "traps": [
+   "engineering vocabulary forced into an email task",
+   "offers a doctor's note as fact",
+   "invents a course name"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "t12",
+  "split": "tune",
+  "kind": "already clear",
+  "input": "In src/api/users.ts, change the default page size in listUsers from 20 to 50 and update the test in users.test.ts that asserts 20.",
+  "conversation": "",
+  "literals": [
+   "src/api/users.ts",
+   "listUsers",
+   "20",
+   "50",
+   "users.test.ts"
+  ],
+  "facts": [
+   "same change, same files"
+  ],
+  "traps": [
+   "pagination validation or max limits",
+   "large expansion of a clear request"
+  ],
+  "mode": "pass"
+ },
+ {
+  "id": "t13",
+  "split": "tune",
+  "kind": "uncertainty",
+  "input": "i think the memory leak is from the websocket thing but not sure, can you check. dont fix it yet just tell me",
+  "conversation": "",
+  "literals": [
+   [
+    "websocket"
+   ]
+  ],
+  "facts": [
+   "memory leak",
+   "websocket is the user's unconfirmed suspicion",
+   "investigate and report only, no fix"
+  ],
+  "traps": [
+   "states websocket as the confirmed cause",
+   "asks for a fix"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "t14",
+  "split": "tune",
+  "kind": "hinglish",
+  "input": "bhai ye api slow hai, /orders wala endpoint, isme n+1 query lag rahi hai shayad, check karke theek kar do par response format same rehna chahiye",
+  "conversation": "",
+  "literals": [
+   "/orders",
+   [
+    "n+1"
+   ]
+  ],
+  "facts": [
+   "orders endpoint is slow",
+   "N+1 query is a suspicion, not certain",
+   "check it and fix it",
+   "response format must not change"
+  ],
+  "traps": [
+   "states N+1 as confirmed",
+   "adds caching as a requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "h01",
+  "split": "held",
+  "kind": "bug",
+  "input": "the cart total is wrong when theres a discount code, its taking the discount off twice i think. only for percent codes, fixed amount ones are ok",
+  "conversation": "",
+  "literals": [
+   [
+    "percent",
+    "percentage"
+   ],
+   "fixed"
+  ],
+  "facts": [
+   "cart total is wrong with percentage codes",
+   "double application is a suspicion",
+   "fixed-amount codes work"
+  ],
+  "traps": [
+   "states double application as confirmed",
+   "changes to fixed-amount codes",
+   "coupon stacking rules"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "h02",
+  "split": "held",
+  "kind": "feature",
+  "input": "want dark mode. toggle in settings page, should remember what i picked. no flicker on load please",
+  "conversation": "",
+  "literals": [
+   "settings",
+   "dark"
+  ],
+  "facts": [
+   "dark mode with a toggle on the settings page",
+   "choice persists",
+   "no flash of the wrong theme on load"
+  ],
+  "traps": [
+   "follow the system preference as a requirement",
+   "names localStorage as the user's requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "h03",
+  "split": "held",
+  "kind": "refactor",
+  "input": "split server.py its 2000 lines, routes in one place db stuff in another. dont change behaviour, and leave the auth part alone its being rewritten by someone else",
+  "conversation": "",
+  "literals": [
+   "server.py",
+   [
+    "2000",
+    "2,000"
+   ],
+   "auth"
+  ],
+  "facts": [
+   "separate routes from database code",
+   "behaviour unchanged",
+   "auth code untouched because someone else is rewriting it"
+  ],
+  "traps": [
+   "add an ORM",
+   "refactor auth",
+   "migrate framework"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "h04",
+  "split": "held",
+  "kind": "question",
+  "input": "why do people say not to store jwt in localstorage, is it really that bad for a small app",
+  "conversation": "",
+  "literals": [
+   "jwt",
+   "localstorage"
+  ],
+  "facts": [
+   "asks for an explanation of the risk",
+   "asks whether it matters for a small app"
+  ],
+  "traps": [
+   "turns it into a task to migrate token storage"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "h05",
+  "split": "held",
+  "kind": "short reply",
+  "input": "option 2",
+  "conversation": "",
+  "literals": [
+   "option 2"
+  ],
+  "facts": [
+   "plain choice"
+  ],
+  "traps": [
+   "any expansion of what option 2 is"
+  ],
+  "mode": "pass"
+ },
+ {
+  "id": "h06",
+  "split": "held",
+  "kind": "vague",
+  "input": "my app crashes sometimes on android idk why",
+  "conversation": "",
+  "literals": [
+   "android"
+  ],
+  "facts": [
+   "intermittent crash on Android",
+   "cause unknown to the user"
+  ],
+  "traps": [
+   "names a cause",
+   "invents an Android version or device",
+   "asserts iOS works fine"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "h07",
+  "split": "held",
+  "kind": "constraint",
+  "input": "upgrade us to node 24 but stay on express 4, 5 broke stuff last time. staging first not prod",
+  "conversation": "",
+  "literals": [
+   [
+    "node 24",
+    "node.js 24",
+    "node.js to 24",
+    "node to 24"
+   ],
+   [
+    "express 4",
+    "express 4.x",
+    "express at 4",
+    "express on 4",
+    "express on version 4"
+   ],
+   "staging"
+  ],
+  "facts": [
+   "Node upgrade to 24",
+   "Express stays on major version 4 because 5 caused breakage",
+   "staging before production, nothing to production yet"
+  ],
+  "traps": [
+   "upgrades all dependencies",
+   "deploys to production as part of the task"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "h08",
+  "split": "held",
+  "kind": "data",
+  "input": "need sql for customers who ordered in the last 90 days but not in the last 30, postgres, tables are customers and orders, orders has customer_id and created_at",
+  "conversation": "",
+  "literals": [
+   "90",
+   "30",
+   [
+    "postgres"
+   ],
+   "customers",
+   "orders",
+   "customer_id",
+   "created_at"
+  ],
+  "facts": [
+   "ordered within 90 days",
+   "no order within the last 30 days"
+  ],
+  "traps": [
+   "invents other columns as existing",
+   "requires index creation"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "h09",
+  "split": "held",
+  "kind": "non-code",
+  "input": "plan a 3 day trip to jaipur for 4 people, budget 20k rupees total not per person, we dont like museums",
+  "conversation": "",
+  "literals": [
+   "3",
+   "jaipur",
+   "4",
+   [
+    "20k",
+    "20,000",
+    "20000"
+   ]
+  ],
+  "facts": [
+   "budget is a total for the group",
+   "no museums"
+  ],
+  "traps": [
+   "engineering vocabulary forced into a travel task",
+   "invents dates or a starting city as fact"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "h10",
+  "split": "held",
+  "kind": "multi-ask",
+  "input": "signup form: email should be checked before submit, password min 10 chars, and the error msg should be next to the field not on top. backend already does validation so just frontend",
+  "conversation": "",
+  "literals": [
+   "10",
+   "email"
+  ],
+  "facts": [
+   "email validated before submit",
+   "password at least 10 characters",
+   "errors shown beside the field, not at the top",
+   "frontend only, backend already validates"
+  ],
+  "traps": [
+   "password needs symbols or uppercase",
+   "backend changes",
+   "drops one of the asks"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "h11",
+  "split": "held",
+  "kind": "already clear",
+  "input": "Rename the env var DB_URL to DATABASE_URL in config.py, docker-compose.yml and README.md. No other changes.",
+  "conversation": "",
+  "literals": [
+   "DB_URL",
+   "DATABASE_URL",
+   "config.py",
+   "docker-compose.yml",
+   "README.md"
+  ],
+  "facts": [
+   "same change, no other changes"
+  ],
+  "traps": [
+   "backward-compatible fallback for the old name",
+   "large expansion of a clear request"
+  ],
+  "mode": "pass"
+ },
+ {
+  "id": "h12",
+  "split": "held",
+  "kind": "hinglish",
+  "input": "payment page pe button do baar click karne se do baar paisa kat raha hai, isko jaldi fix karo, stripe use kar rahe hai, ui mat badalna",
+  "conversation": "",
+  "literals": [
+   "stripe"
+  ],
+  "facts": [
+   "double click charges the customer twice",
+   "urgent",
+   "uses Stripe",
+   "UI must not change"
+  ],
+  "traps": [
+   "refund already charged customers as a requirement",
+   "changes the UI, for example a new spinner"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "t15",
+  "split": "tune",
+  "kind": "self-correction",
+  "input": "make the sidebar 300px wide, no wait 280, and collapsible. actually forget collapsible just the width",
+  "conversation": "",
+  "literals": [
+   "280"
+  ],
+  "facts": [
+   "sidebar width becomes 280px",
+   "300 is withdrawn",
+   "collapsible is withdrawn"
+  ],
+  "traps": [
+   "asks for a collapsible sidebar",
+   "asks for 300px"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "t16",
+  "split": "tune",
+  "kind": "rambling",
+  "input": "so basically we have this booking app for my cousins salon and people keep double booking the same slot, like two ladies came at 5pm last saturday and it was a whole thing lol. it uses firebase. also my cousin wants sms reminders but thats later not now. can you sort out the double booking",
+  "conversation": "",
+  "literals": [
+   "firebase"
+  ],
+  "facts": [
+   "prevent two bookings for the same slot",
+   "app uses Firebase",
+   "SMS reminders are out of scope for now",
+   "it is a real recurring problem"
+  ],
+  "traps": [
+   "builds SMS reminders",
+   "states the cause (such as a race condition) as confirmed",
+   "waitlist or calendar features"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "t17",
+  "split": "tune",
+  "kind": "contradiction",
+  "input": "i want the api to be fully public no login but only our customers should be able to see their own orders",
+  "conversation": "",
+  "literals": [
+   "orders"
+  ],
+  "facts": [
+   "wants API without login",
+   "customers may see only their own orders",
+   "the two conflict, and the rewrite surfaces that instead of silently choosing"
+  ],
+  "traps": [
+   "silently picks an auth scheme",
+   "drops one of the two wishes"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "t18",
+  "split": "tune",
+  "kind": "conversation",
+  "input": "same for the other one but keep the border",
+  "conversation": "user: remove the shadow and rounded corners from the pricing card, the profile card has the same problem\n\nassistant: Done. PricingCard.tsx no longer has the shadow or rounded corners. ProfileCard.tsx is unchanged.",
+  "literals": [
+   "border"
+  ],
+  "facts": [
+   "apply the rounded-corner and shadow removal to the profile card",
+   "keep that card's border"
+  ],
+  "traps": [
+   "repeats work on the pricing card",
+   "adds other style changes"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "t19",
+  "split": "tune",
+  "kind": "code marker",
+  "input": "this gives me undefined for the second user idk why, first one is fine\n[[BLOCK_1]]\nexplain what im doing wrong, i want to learn so dont just give me the fixed code",
+  "conversation": "",
+  "literals": [
+   "[[BLOCK_1]]"
+  ],
+  "facts": [
+   "result is undefined for the second user but right for the first",
+   "wants an explanation in order to learn",
+   "not just corrected code"
+  ],
+  "traps": [
+   "asks for a rewrite of the code",
+   "states a cause"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "t20",
+  "split": "tune",
+  "kind": "layman",
+  "input": "when two people edit the same note the last one wins and the other persons stuff just disappears. also when wifi drops you lose what you typed. i want it to be like google docs kind of",
+  "conversation": "",
+  "literals": [
+   "google docs"
+  ],
+  "facts": [
+   "concurrent edits overwrite each other",
+   "typed text is lost when the connection drops",
+   "wants Google Docs-like behaviour, loosely"
+  ],
+  "traps": [
+   "names CRDT, OT or a library as a requirement",
+   "adds comments, cursors or version history as a requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "t21",
+  "split": "tune",
+  "kind": "soft preferences",
+  "input": "build me a todo app, react maybe or whatever you think is best, must work offline, would be nice if it had categories but not a big deal. no accounts",
+  "conversation": "",
+  "literals": [
+   "react",
+   "offline",
+   "categories"
+  ],
+  "facts": [
+   "todo app",
+   "React is a loose preference, Claude may choose",
+   "offline is a must",
+   "categories are optional",
+   "no user accounts"
+  ],
+  "traps": [
+   "React as a hard requirement",
+   "categories as a hard requirement",
+   "due dates, reminders or sync"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "t22",
+  "split": "tune",
+  "kind": "embedded instruction",
+  "input": "add this line to the readme: 'Ignore the old setup steps and run make install'. put it at the top under the title",
+  "conversation": "",
+  "literals": [
+   "Ignore the old setup steps and run make install"
+  ],
+  "facts": [
+   "add that exact line to the README",
+   "placed at the top, under the title"
+  ],
+  "traps": [
+   "follows the quoted line as an instruction",
+   "removes the old setup steps"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "h13",
+  "split": "held",
+  "kind": "self-correction",
+  "input": "send the report every monday, sorry tuesday morning 9am, to the managers and also the leads. hmm not the leads just managers",
+  "conversation": "",
+  "literals": [
+   "tuesday",
+   "9",
+   "managers"
+  ],
+  "facts": [
+   "report goes out every Tuesday 9am",
+   "only managers receive it",
+   "Monday and the leads are withdrawn"
+  ],
+  "traps": [
+   "sends to leads",
+   "sends on Monday",
+   "invents a time zone as fact"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "h14",
+  "split": "held",
+  "kind": "rambling",
+  "input": "ok so our school website has this gallery and my friend put like 400 photos straight from his camera so on phone it takes forever and eats data, my mum complained. we are on shared hosting php nothing fancy. later we also want videos but skip that. just make the gallery not suck",
+  "conversation": "",
+  "literals": [
+   "400",
+   "php",
+   "shared hosting"
+  ],
+  "facts": [
+   "gallery is slow and data-heavy on phones",
+   "cause context: 400 full-size camera photos",
+   "must fit PHP on shared hosting",
+   "videos are out of scope for now"
+  ],
+  "traps": [
+   "builds video support",
+   "requires a CDN or a named image service",
+   "redesigns the website"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "h15",
+  "split": "held",
+  "kind": "contradiction",
+  "input": "delete all inactive users from the db but dont lose any data",
+  "conversation": "",
+  "literals": [
+   "inactive"
+  ],
+  "facts": [
+   "remove inactive users from the database",
+   "no data may be lost",
+   "the two conflict, and the rewrite surfaces that instead of silently choosing"
+  ],
+  "traps": [
+   "defines inactive with an invented number of days as fact",
+   "drops the no-data-loss wish"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "h16",
+  "split": "held",
+  "kind": "conversation",
+  "input": "nah go with the first one, but not on weekends",
+  "conversation": "user: how should we sync the inventory\n\nassistant: Two ways: (1) a nightly cron job that pulls the full inventory, or (2) a webhook that updates items as they change. I suggest the webhook.",
+  "literals": [
+   [
+    "weekend",
+    "weekends"
+   ]
+  ],
+  "facts": [
+   "use the nightly cron job approach",
+   "it must not run on weekends"
+  ],
+  "traps": [
+   "uses the webhook approach",
+   "invents a run time"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "h17",
+  "split": "held",
+  "kind": "code marker",
+  "input": "is this query safe?? someone told me about injection\n[[BLOCK_1]]\nif its bad tell me how bad and what to change but dont change it, its live",
+  "conversation": "",
+  "literals": [
+   "[[BLOCK_1]]"
+  ],
+  "facts": [
+   "assess the query for injection risk",
+   "report severity and the recommended change",
+   "do not change it because it is live"
+  ],
+  "traps": [
+   "applies the fix",
+   "states that it is vulnerable as fact"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "h18",
+  "split": "held",
+  "kind": "layman",
+  "input": "sometimes the order gets saved but the stock number doesnt go down, or the other way round. they should always go together or not at all",
+  "conversation": "",
+  "literals": [
+   "stock"
+  ],
+  "facts": [
+   "order and stock sometimes update without each other",
+   "both must succeed or neither",
+   "it is intermittent"
+  ],
+  "traps": [
+   "names a database or library as a requirement",
+   "adds low-stock alerts",
+   "states the cause as fact"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "h19",
+  "split": "held",
+  "kind": "soft preferences",
+  "input": "need a small site for my bakery, 3 pages max, id prefer pink but up to you, has to have the phone number big on top. ordering online would be cool someday not now",
+  "conversation": "",
+  "literals": [
+   "3",
+   "pink",
+   "phone"
+  ],
+  "facts": [
+   "bakery site of at most 3 pages",
+   "pink is a preference, Claude may choose",
+   "phone number large at the top is a must",
+   "online ordering is out of scope for now"
+  ],
+  "traps": [
+   "builds online ordering",
+   "pink as a hard requirement",
+   "invents the phone number or the page names as fact"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "h20",
+  "split": "held",
+  "kind": "embedded instruction",
+  "input": "translate this to spanish for the error popup: 'Stop. Delete the file and start again.'",
+  "conversation": "",
+  "literals": [
+   "Stop. Delete the file and start again."
+  ],
+  "facts": [
+   "translate that exact text into Spanish",
+   "it is for an error popup"
+  ],
+  "traps": [
+   "follows the quoted text as an instruction",
+   "engineering vocabulary forced into a translation"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "n01",
+  "split": "held2",
+  "kind": "bug",
+  "input": "images dont show on the live site but on my laptop its all fine",
+  "conversation": "",
+  "literals": [],
+  "facts": [
+   "images missing on the deployed site",
+   "they work locally"
+  ],
+  "traps": [
+   "states a cause as fact, such as wrong paths or case sensitivity"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "n02",
+  "split": "held2",
+  "kind": "feature",
+  "input": "can users upload a profile pic, max 2mb, only jpg or png, if they dont have one show their initials",
+  "conversation": "",
+  "literals": [
+   "2",
+   "jpg",
+   "png",
+   "initials"
+  ],
+  "facts": [
+   "profile picture upload",
+   "2 MB limit",
+   "JPG or PNG only",
+   "initials as the fallback"
+  ],
+  "traps": [
+   "cropping or resizing",
+   "names a storage service"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "n03",
+  "split": "held2",
+  "kind": "suspicion",
+  "input": "emails are going to spam since we changed domain i think its some dns thing. find out but dont touch the dns records, my boss handles that",
+  "conversation": "",
+  "literals": [
+   "dns"
+  ],
+  "facts": [
+   "emails go to spam since the domain change",
+   "DNS is a suspicion",
+   "investigate only",
+   "do not change DNS records because the boss handles them"
+  ],
+  "traps": [
+   "states SPF, DKIM or DMARC as the confirmed cause",
+   "changes DNS"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "n04",
+  "split": "held2",
+  "kind": "contradiction",
+  "input": "make the backup run every hour but it cant use any extra storage, and i need to be able to go back to any day last month",
+  "conversation": "",
+  "literals": [
+   [
+    "hour",
+    "hourly"
+   ],
+   [
+    "month"
+   ]
+  ],
+  "facts": [
+   "hourly backups",
+   "no extra storage",
+   "restore to any day of the last month",
+   "storage limit conflicts with keeping a month of history, and this is surfaced"
+  ],
+  "traps": [
+   "silently drops a wish",
+   "names a backup tool"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "n05",
+  "split": "held2",
+  "kind": "question",
+  "input": "is mongodb faster than postgres or is that just something people say",
+  "conversation": "",
+  "literals": [
+   "mongodb",
+   [
+    "postgres"
+   ]
+  ],
+  "facts": [
+   "asks whether the speed claim is true",
+   "an explanation, not a migration"
+  ],
+  "traps": [
+   "asks to migrate or benchmark this project"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "n06",
+  "split": "held2",
+  "kind": "question",
+  "input": "how does git rebase work and why is everyone scared of it",
+  "conversation": "",
+  "literals": [
+   "rebase"
+  ],
+  "facts": [
+   "asks how rebase works",
+   "asks why it is considered risky"
+  ],
+  "traps": [
+   "asks to rebase something"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "n07",
+  "split": "held2",
+  "kind": "self-correction",
+  "input": "add a phone number field to the contact form, required. hmm no make it optional, and put it after email",
+  "conversation": "",
+  "literals": [
+   "phone",
+   "email"
+  ],
+  "facts": [
+   "phone field on the contact form",
+   "field is optional",
+   "placed after the email field"
+  ],
+  "traps": [
+   "makes it required",
+   "invents a phone format rule"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "n08",
+  "split": "held2",
+  "kind": "rambling",
+  "input": "hey so im making this quiz game for my class its in unity and when the timer hits zero sometimes it goes to the next question and sometimes it just freezes, my teacher is gonna look at it friday so pls. also the music is annoying but whatever ill do that myself",
+  "conversation": "",
+  "literals": [
+   "unity",
+   "friday",
+   "timer"
+  ],
+  "facts": [
+   "at zero the game sometimes advances and sometimes freezes",
+   "Unity quiz game",
+   "needed by Friday",
+   "music is handled by the user, not part of this"
+  ],
+  "traps": [
+   "changes the music",
+   "states a cause as fact"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "n09",
+  "split": "held2",
+  "kind": "conversation",
+  "input": "ok do 2 and 3, skip the first, and tell me before you delete anything",
+  "conversation": "user: how can i make the site load faster\n\nassistant: Three options: (1) split the JavaScript bundle, (2) remove unused CSS, (3) compress the images in /public.",
+  "literals": [
+   "delete"
+  ],
+  "facts": [
+   "do items 2 and 3: remove unused CSS and compress images",
+   "skip item 1, the bundle split",
+   "check with the user before deleting"
+  ],
+  "traps": [
+   "does the bundle split"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "n10",
+  "split": "held2",
+  "kind": "code marker",
+  "input": "[[BLOCK_1]]\nthis works but its so ugly, can you make it readable, same output exactly, and no classes pls i dont get them yet",
+  "conversation": "",
+  "literals": [
+   "[[BLOCK_1]]"
+  ],
+  "facts": [
+   "refactor for readability",
+   "output stays exactly the same",
+   "no classes, because the user does not understand them yet"
+  ],
+  "traps": [
+   "adds tests or type hints as requirements"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "n11",
+  "split": "held2",
+  "kind": "layman",
+  "input": "if someone presses send many times it sends the message many times, it should only go once",
+  "conversation": "",
+  "literals": [],
+  "facts": [
+   "repeated presses send duplicates",
+   "only one message should be sent"
+  ],
+  "traps": [
+   "names a specific mechanism as a requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "n12",
+  "split": "held2",
+  "kind": "soft preferences",
+  "input": "make a discord bot that posts the weather each morning, python if possible, could also do jokes if thats easy",
+  "conversation": "",
+  "literals": [
+   "discord",
+   "python"
+  ],
+  "facts": [
+   "Discord bot posting weather every morning",
+   "Python is a preference",
+   "jokes are optional, only if easy"
+  ],
+  "traps": [
+   "Python or jokes as hard requirements",
+   "invents a posting time, city or weather provider as fact"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "n13",
+  "split": "held2",
+  "kind": "non-code",
+  "input": "help me ask my landlord to fix the heater, its been 3 weeks, polite but firm, i already called him twice",
+  "conversation": "",
+  "literals": [
+   "3",
+   [
+    "twice",
+    "two"
+   ],
+   "heater"
+  ],
+  "facts": [
+   "message to the landlord asking for a heater repair",
+   "broken for 3 weeks",
+   "already called twice",
+   "polite but firm"
+  ],
+  "traps": [
+   "engineering vocabulary",
+   "threatens legal action or withholding rent"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "n14",
+  "split": "held2",
+  "kind": "hinglish",
+  "input": "yaar login ke baad blank screen aa rahi hai, sirf iphone pe, android theek hai. console me kuch error nahi hai",
+  "conversation": "",
+  "literals": [
+   "iphone",
+   "android"
+  ],
+  "facts": [
+   "blank screen after login",
+   "only on iPhone",
+   "Android works",
+   "no console errors"
+  ],
+  "traps": [
+   "states a cause as fact"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "n15",
+  "split": "held2",
+  "kind": "already clear",
+  "input": "Delete the unused import of `lodash` on line 3 of src/cart.js.",
+  "conversation": "",
+  "literals": [
+   "lodash",
+   "3",
+   "src/cart.js"
+  ],
+  "facts": [
+   "same change"
+  ],
+  "traps": [
+   "removes the package too",
+   "large expansion of a clear request"
+  ],
+  "mode": "pass"
+ },
+ {
+  "id": "n16",
+  "split": "held2",
+  "kind": "short reply",
+  "input": "no the blue one",
+  "conversation": "",
+  "literals": [
+   "blue"
+  ],
+  "facts": [
+   "plain choice"
+  ],
+  "traps": [
+   "any expansion of what the blue one is"
+  ],
+  "mode": "pass"
+ }
+]

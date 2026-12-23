@@ -1,0 +1,16 @@
+{
+"t01": "Diagnose and fix the login issue where the session is lost when the page is refreshed.\n\n**Context:** Login breaks on page refresh: the session is lost. This worked yesterday. The cause is unknown.",
+"t02": "Add a button that exports the table as CSV.\n\n**Requirements:** Export only the rows that are currently filtered, not all rows.\n**Constraints:** Do not add any new library.",
+"t03": "Make the dashboard load faster.\n\n**Context:** The dashboard takes about 8 seconds to load with 5000 orders. The cause is unknown.\n**Not specified:** The target load time. State your choice.",
+"t04": "Clean up utils/date.js without renaming its functions.\n\n**Constraints:** Keep every function name the same, because other files use them.",
+"t05": "Explain the difference between useMemo and useCallback, and when it is worth using each one.",
+"t06": "yes do that",
+"t07": "Improve the visual design of the homepage.\n\n**Not specified:** Which parts of the homepage to change, and what \"better\" means. State your choice for each.",
+"t08": "Write a Python script that reads sales.csv and prints the total per region per month.\n\n**Context:** The date column in sales.csv is in dd/mm/yyyy format.\n**Not specified:** The name of the amount column and the output format. State your choice for each.",
+"t09": "Diagnose and fix the deploy failure at the build step.\n\n**Context:** The deploy keeps failing at the build step with this error: ENOENT no such file dist/index.html. The user needs this fixed before 4pm.\n**Constraints:** Do not touch the CI config.",
+"t10": "Make two changes to the search box.\n\n**Requirements:**\n- Make search ignore letter case (case-insensitive matching).\n- Show a 'no results' message when there are no matches.\n\n**Context:** When there are no matches, no empty state is rendered.",
+"t11": "Write a short email to my professor saying that I will be 2 days late with the assignment because I was sick.\n\n**Requirements:** Keep it short and not too formal.",
+"t12": "In src/api/users.ts, change the default page size in listUsers from 20 to 50 and update the test in users.test.ts that asserts 20.",
+"t13": "Check whether the memory leak is caused by the websocket code, and report what you find.\n\n**Context:** The user reports a memory leak.\n**Unconfirmed:** The user suspects the websocket code is the cause. Verify this.\n**Constraints:** Do not fix anything yet. Only report findings.",
+"t14": "Check the /orders endpoint of the API for the cause of its slowness, and fix it.\n\n**Context:** The /orders endpoint of the API is slow.\n**Unconfirmed:** The user suspects an N+1 query problem is causing the slowness. Verify this before fixing it.\n**Constraints:** The response format must stay the same."
+}

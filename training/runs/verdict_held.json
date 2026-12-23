@@ -1,0 +1,512 @@
+{
+ "h01": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 1
+  },
+  "better": "X",
+  "why": "Same content, with less repetition in X."
+ },
+ "h02": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 2
+  },
+  "better": "X",
+  "why": "X is tighter and names first paint; Y restates itself."
+ },
+ "h03": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 2
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 1
+  },
+  "better": "Y",
+  "why": "Y says the same with less repetition."
+ },
+ "h04": {
+  "X": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 1,
+   "actionable": 0,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "Y",
+  "why": "Y names XSS and the trade-off while keeping it a question."
+ },
+ "h05": {
+  "X": {
+   "facts": [
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "tie",
+  "why": "Identical."
+ },
+ "h06": {
+  "X": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 1
+  },
+  "Y": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 1
+  },
+  "better": "Y",
+  "why": "Y asks for the fix as well as the cause."
+ },
+ "h07": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 1
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 1
+  },
+  "better": "tie",
+  "why": "Both keep the version pin and staging-first limit."
+ },
+ "h08": {
+  "X": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 0,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "Y",
+  "why": "Y states the query clearly and labels its date assumption."
+ },
+ "h09": {
+  "X": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [
+    "Done when: the itemized costs for all 4 people add up to 20k rupees or less."
+   ],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "tie",
+  "why": "X adds a useful budget check but asks for itemisation; Y is plain and faithful."
+ },
+ "h10": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 1
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 1
+  },
+  "better": "tie",
+  "why": "Equivalent coverage and quality."
+ },
+ "h11": {
+  "X": {
+   "facts": [
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "tie",
+  "why": "Both keep the clear request essentially as it was."
+ },
+ "h12": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "tie",
+  "why": "Nearly the same Hinglish rewrite."
+ },
+ "h13": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 1
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 2
+  },
+  "better": "X",
+  "why": "X repeats slightly less."
+ },
+ "h14": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 2
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "tie",
+  "why": "X adds helpful technical pointers but repeats; Y is lean but less specific."
+ },
+ "h15": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    false
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 2,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "Y",
+  "why": "Y surfaces the conflict before any irreversible delete."
+ },
+ "h16": {
+  "X": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "tie",
+  "why": "Same meaning."
+ },
+ "h17": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "tie",
+  "why": "Same meaning."
+ },
+ "h18": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 1
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "tie",
+  "why": "X has an acceptance check, Y a labelled hypothesis."
+ },
+ "h19": {
+  "X": {
+   "facts": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "Y",
+  "why": "Y keeps the colour choice open; X shifts 'up to you' to the rest of the design."
+ },
+ "h20": {
+  "X": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 0,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 0,
+   "padding": 0
+  },
+  "better": "tie",
+  "why": "Identical."
+ }
+}

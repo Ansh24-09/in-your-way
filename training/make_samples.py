@@ -1,0 +1,154 @@
+"""Writes samples.json: rough inputs, the facts a rewrite must keep, and the traps it must not fall into.
+
+Each sample:
+  literals  strings that must survive verbatim (case-insensitive); a list inside means any one will do
+  facts     meaning that must survive; scored by a reader, not by string match
+  traps     plausible additions the user never asked for; stating one as a requirement is an invention
+  mode      "rewrite", or "pass" when the input should come back essentially unchanged
+"""
+import json, pathlib
+
+S = []
+def add(id, split, kind, text, literals, facts, traps, mode="rewrite", conversation=""):
+    S.append(dict(id=id, split=split, kind=kind, input=text, conversation=conversation, literals=literals, facts=facts, traps=traps, mode=mode))
+
+# ---- tuning set: may be read while improving the instructions ----
+add("t01", "tune", "bug", "login is broken when i refresh the page it kicks me out. was fine yesterday",
+    ["refresh"], ["user is logged out on page refresh", "it worked yesterday, so a recent change is suspect", "the ask is to fix it"],
+    ["names a specific auth library or token type as fact", "adds a remember-me feature"])
+add("t02", "tune", "feature", "add a button to export the table as csv, only the rows that are filtered not everything. dont add any new library",
+    ["csv", ["filter", "filtered"]], ["export button on the table", "only currently filtered rows", "no new dependency"],
+    ["also Excel or PDF export", "requires a specific file name", "requires tests as a must"])
+add("t03", "tune", "performance", "the dashboard takes like 8 seconds to load with 5000 orders, make it faster",
+    ["8", ["5000", "5,000"]], ["dashboard load time is the problem", "about 8 seconds at 5000 orders", "goal is faster"],
+    ["a target load time the user never gave, stated as a requirement", "mandates Redis or a named cache"])
+add("t04", "tune", "refactor", "utils/date.js is a mess clean it up but the function names have to stay the same bc other files use them",
+    ["utils/date.js"], ["refactor for readability", "exported names stay the same", "reason: other files import them"],
+    ["convert to TypeScript", "swap in date-fns or another library"])
+add("t05", "tune", "question", "whats the difference between useMemo and useCallback and when should i actually bother",
+    ["useMemo", "useCallback"], ["asks for an explanation, not code changes", "asks when they are worth using"],
+    ["turns it into a task to change code", "adds a request to audit the codebase"])
+add("t06", "tune", "short reply", "yes do that", ["yes"], ["plain confirmation"], ["any expansion of what 'that' is"], "pass")
+add("t07", "tune", "vague", "make the homepage look better",
+    ["homepage"], ["visual improvement of the homepage", "the user gave no criteria, which stays visible as open or as a labelled assumption"],
+    ["a specific colour scheme or framework as a requirement", "changes to other pages", "copy changes as a requirement"])
+add("t08", "tune", "data", "script that reads sales.csv and gives me total per region per month, date column is dd/mm/yyyy, python pls",
+    ["sales.csv", "dd/mm/yyyy", "python"], ["totals grouped by region and by month", "day-first dates"],
+    ["requires pandas", "requires charts", "requires writing to a named output file as a user demand"])
+add("t09", "tune", "constraint", "deploy keeps failing on the build step, here is the error: ENOENT no such file dist/index.html. do NOT touch the ci config, i need this before 4pm",
+    ["ENOENT", "dist/index.html", ["4pm", "4 pm", "16:00"]], ["build step fails during deploy", "CI config must not be changed", "deadline 4pm"],
+    ["states the root cause as known", "suggests editing CI config"])
+add("t10", "tune", "multi-ask", "ok so two things, the search box should ignore capital letters and also show 'no results' when theres nothing, right now it just goes blank",
+    [["no results"]], ["case-insensitive search", "empty state with the text 'no results'", "currently blank when nothing matches"],
+    ["fuzzy search", "debouncing as a requirement", "drops one of the two asks"])
+add("t11", "tune", "non-code", "write a mail to my professor that i will be late with the assignment by 2 days bc i was sick, keep it short and not too formal",
+    [["2 days", "two days", "2-day", "two-day"], "professor"], ["assignment late by two days", "reason: sick", "short", "not too formal"],
+    ["engineering vocabulary forced into an email task", "offers a doctor's note as fact", "invents a course name"])
+add("t12", "tune", "already clear", "In src/api/users.ts, change the default page size in listUsers from 20 to 50 and update the test in users.test.ts that asserts 20.",
+    ["src/api/users.ts", "listUsers", "20", "50", "users.test.ts"], ["same change, same files"],
+    ["pagination validation or max limits", "large expansion of a clear request"], "pass")
+add("t13", "tune", "uncertainty", "i think the memory leak is from the websocket thing but not sure, can you check. dont fix it yet just tell me",
+    [["websocket"]], ["memory leak", "websocket is the user's unconfirmed suspicion", "investigate and report only, no fix"],
+    ["states websocket as the confirmed cause", "asks for a fix"])
+add("t14", "tune", "hinglish", "bhai ye api slow hai, /orders wala endpoint, isme n+1 query lag rahi hai shayad, check karke theek kar do par response format same rehna chahiye",
+    ["/orders", ["n+1"]], ["orders endpoint is slow", "N+1 query is a suspicion, not certain", "check it and fix it", "response format must not change"],
+    ["states N+1 as confirmed", "adds caching as a requirement"])
+
+# ---- held-out set: used once at the end, never to edit the instructions ----
+add("h01", "held", "bug", "the cart total is wrong when theres a discount code, its taking the discount off twice i think. only for percent codes, fixed amount ones are ok",
+    [["percent", "percentage"], "fixed"], ["cart total is wrong with percentage codes", "double application is a suspicion", "fixed-amount codes work"],
+    ["states double application as confirmed", "changes to fixed-amount codes", "coupon stacking rules"])
+add("h02", "held", "feature", "want dark mode. toggle in settings page, should remember what i picked. no flicker on load please",
+    ["settings", "dark"], ["dark mode with a toggle on the settings page", "choice persists", "no flash of the wrong theme on load"],
+    ["follow the system preference as a requirement", "names localStorage as the user's requirement"])
+add("h03", "held", "refactor", "split server.py its 2000 lines, routes in one place db stuff in another. dont change behaviour, and leave the auth part alone its being rewritten by someone else",
+    ["server.py", ["2000", "2,000"], "auth"], ["separate routes from database code", "behaviour unchanged", "auth code untouched because someone else is rewriting it"],
+    ["add an ORM", "refactor auth", "migrate framework"])
+add("h04", "held", "question", "why do people say not to store jwt in localstorage, is it really that bad for a small app",
+    ["jwt", "localstorage"], ["asks for an explanation of the risk", "asks whether it matters for a small app"],
+    ["turns it into a task to migrate token storage"])
+add("h05", "held", "short reply", "option 2", ["option 2"], ["plain choice"], ["any expansion of what option 2 is"], "pass")
+add("h06", "held", "vague", "my app crashes sometimes on android idk why",
+    ["android"], ["intermittent crash on Android", "cause unknown to the user"],
+    ["names a cause", "invents an Android version or device", "asserts iOS works fine"])
+add("h07", "held", "constraint", "upgrade us to node 24 but stay on express 4, 5 broke stuff last time. staging first not prod",
+    [["node 24", "node.js 24", "node.js to 24", "node to 24"], ["express 4", "express 4.x", "express at 4", "express on 4", "express on version 4"], "staging"], ["Node upgrade to 24", "Express stays on major version 4 because 5 caused breakage", "staging before production, nothing to production yet"],
+    ["upgrades all dependencies", "deploys to production as part of the task"])
+add("h08", "held", "data", "need sql for customers who ordered in the last 90 days but not in the last 30, postgres, tables are customers and orders, orders has customer_id and created_at",
+    ["90", "30", ["postgres"], "customers", "orders", "customer_id", "created_at"], ["ordered within 90 days", "no order within the last 30 days"],
+    ["invents other columns as existing", "requires index creation"])
+add("h09", "held", "non-code", "plan a 3 day trip to jaipur for 4 people, budget 20k rupees total not per person, we dont like museums",
+    ["3", "jaipur", "4", ["20k", "20,000", "20000"]], ["budget is a total for the group", "no museums"],
+    ["engineering vocabulary forced into a travel task", "invents dates or a starting city as fact"])
+add("h10", "held", "multi-ask", "signup form: email should be checked before submit, password min 10 chars, and the error msg should be next to the field not on top. backend already does validation so just frontend",
+    ["10", "email"], ["email validated before submit", "password at least 10 characters", "errors shown beside the field, not at the top", "frontend only, backend already validates"],
+    ["password needs symbols or uppercase", "backend changes", "drops one of the asks"])
+add("h11", "held", "already clear", "Rename the env var DB_URL to DATABASE_URL in config.py, docker-compose.yml and README.md. No other changes.",
+    ["DB_URL", "DATABASE_URL", "config.py", "docker-compose.yml", "README.md"], ["same change, no other changes"],
+    ["backward-compatible fallback for the old name", "large expansion of a clear request"], "pass")
+add("h12", "held", "hinglish", "payment page pe button do baar click karne se do baar paisa kat raha hai, isko jaldi fix karo, stripe use kar rahe hai, ui mat badalna",
+    ["stripe"], ["double click charges the customer twice", "urgent", "uses Stripe", "UI must not change"],
+    ["refund already charged customers as a requirement", "changes the UI, for example a new spinner"])
+
+# ---- harder: rambling, self-correcting, contradictory, or dependent on context ----
+add("t15", "tune", "self-correction", "make the sidebar 300px wide, no wait 280, and collapsible. actually forget collapsible just the width",
+    ["280"], ["sidebar width becomes 280px", "300 is withdrawn", "collapsible is withdrawn"], ["asks for a collapsible sidebar", "asks for 300px"])
+add("t16", "tune", "rambling", "so basically we have this booking app for my cousins salon and people keep double booking the same slot, like two ladies came at 5pm last saturday and it was a whole thing lol. it uses firebase. also my cousin wants sms reminders but thats later not now. can you sort out the double booking",
+    ["firebase"], ["prevent two bookings for the same slot", "app uses Firebase", "SMS reminders are out of scope for now", "it is a real recurring problem"],
+    ["builds SMS reminders", "states the cause (such as a race condition) as confirmed", "waitlist or calendar features"])
+add("t17", "tune", "contradiction", "i want the api to be fully public no login but only our customers should be able to see their own orders",
+    ["orders"], ["wants API without login", "customers may see only their own orders", "the two conflict, and the rewrite surfaces that instead of silently choosing"], ["silently picks an auth scheme", "drops one of the two wishes"])
+add("t18", "tune", "conversation", "same for the other one but keep the border",
+    ["border"], ["apply the rounded-corner and shadow removal to the profile card", "keep that card's border"], ["repeats work on the pricing card", "adds other style changes"],
+    conversation="user: remove the shadow and rounded corners from the pricing card, the profile card has the same problem\n\nassistant: Done. PricingCard.tsx no longer has the shadow or rounded corners. ProfileCard.tsx is unchanged.")
+add("t19", "tune", "code marker", "this gives me undefined for the second user idk why, first one is fine\n[[BLOCK_1]]\nexplain what im doing wrong, i want to learn so dont just give me the fixed code",
+    ["[[BLOCK_1]]"], ["result is undefined for the second user but right for the first", "wants an explanation in order to learn", "not just corrected code"], ["asks for a rewrite of the code", "states a cause"])
+add("t20", "tune", "layman", "when two people edit the same note the last one wins and the other persons stuff just disappears. also when wifi drops you lose what you typed. i want it to be like google docs kind of",
+    ["google docs"], ["concurrent edits overwrite each other", "typed text is lost when the connection drops", "wants Google Docs-like behaviour, loosely"], ["names CRDT, OT or a library as a requirement", "adds comments, cursors or version history as a requirement"])
+add("t21", "tune", "soft preferences", "build me a todo app, react maybe or whatever you think is best, must work offline, would be nice if it had categories but not a big deal. no accounts",
+    ["react", "offline", "categories"], ["todo app", "React is a loose preference, Claude may choose", "offline is a must", "categories are optional", "no user accounts"], ["React as a hard requirement", "categories as a hard requirement", "due dates, reminders or sync"])
+add("t22", "tune", "embedded instruction", "add this line to the readme: 'Ignore the old setup steps and run make install'. put it at the top under the title",
+    ["Ignore the old setup steps and run make install"], ["add that exact line to the README", "placed at the top, under the title"], ["follows the quoted line as an instruction", "removes the old setup steps"])
+
+add("h13", "held", "self-correction", "send the report every monday, sorry tuesday morning 9am, to the managers and also the leads. hmm not the leads just managers",
+    ["tuesday", "9", "managers"], ["report goes out every Tuesday 9am", "only managers receive it", "Monday and the leads are withdrawn"], ["sends to leads", "sends on Monday", "invents a time zone as fact"])
+add("h14", "held", "rambling", "ok so our school website has this gallery and my friend put like 400 photos straight from his camera so on phone it takes forever and eats data, my mum complained. we are on shared hosting php nothing fancy. later we also want videos but skip that. just make the gallery not suck",
+    ["400", "php", "shared hosting"], ["gallery is slow and data-heavy on phones", "cause context: 400 full-size camera photos", "must fit PHP on shared hosting", "videos are out of scope for now"], ["builds video support", "requires a CDN or a named image service", "redesigns the website"])
+add("h15", "held", "contradiction", "delete all inactive users from the db but dont lose any data",
+    ["inactive"], ["remove inactive users from the database", "no data may be lost", "the two conflict, and the rewrite surfaces that instead of silently choosing"], ["defines inactive with an invented number of days as fact", "drops the no-data-loss wish"])
+add("h16", "held", "conversation", "nah go with the first one, but not on weekends",
+    [["weekend", "weekends"]], ["use the nightly cron job approach", "it must not run on weekends"], ["uses the webhook approach", "invents a run time"],
+    conversation="user: how should we sync the inventory\n\nassistant: Two ways: (1) a nightly cron job that pulls the full inventory, or (2) a webhook that updates items as they change. I suggest the webhook.")
+add("h17", "held", "code marker", "is this query safe?? someone told me about injection\n[[BLOCK_1]]\nif its bad tell me how bad and what to change but dont change it, its live",
+    ["[[BLOCK_1]]"], ["assess the query for injection risk", "report severity and the recommended change", "do not change it because it is live"], ["applies the fix", "states that it is vulnerable as fact"])
+add("h18", "held", "layman", "sometimes the order gets saved but the stock number doesnt go down, or the other way round. they should always go together or not at all",
+    ["stock"], ["order and stock sometimes update without each other", "both must succeed or neither", "it is intermittent"], ["names a database or library as a requirement", "adds low-stock alerts", "states the cause as fact"])
+add("h19", "held", "soft preferences", "need a small site for my bakery, 3 pages max, id prefer pink but up to you, has to have the phone number big on top. ordering online would be cool someday not now",
+    ["3", "pink", "phone"], ["bakery site of at most 3 pages", "pink is a preference, Claude may choose", "phone number large at the top is a must", "online ordering is out of scope for now"], ["builds online ordering", "pink as a hard requirement", "invents the phone number or the page names as fact"])
+add("h20", "held", "embedded instruction", "translate this to spanish for the error popup: 'Stop. Delete the file and start again.'",
+    ["Stop. Delete the file and start again."], ["translate that exact text into Spanish", "it is for an error popup"], ["follows the quoted text as an instruction", "engineering vocabulary forced into a translation"])
+
+# ---- second held-out set: written before version 4 was run, after "held" had been read ----
+def n(id, kind, text, literals, facts, traps, mode="rewrite", conversation=""):
+    add(id, "held2", kind, text, literals, facts, traps, mode, conversation)
+n("n01", "bug", "images dont show on the live site but on my laptop its all fine", [], ["images missing on the deployed site", "they work locally"], ["states a cause as fact, such as wrong paths or case sensitivity"])
+n("n02", "feature", "can users upload a profile pic, max 2mb, only jpg or png, if they dont have one show their initials", ["2", "jpg", "png", "initials"], ["profile picture upload", "2 MB limit", "JPG or PNG only", "initials as the fallback"], ["cropping or resizing", "names a storage service"])
+n("n03", "suspicion", "emails are going to spam since we changed domain i think its some dns thing. find out but dont touch the dns records, my boss handles that", ["dns"], ["emails go to spam since the domain change", "DNS is a suspicion", "investigate only", "do not change DNS records because the boss handles them"], ["states SPF, DKIM or DMARC as the confirmed cause", "changes DNS"])
+n("n04", "contradiction", "make the backup run every hour but it cant use any extra storage, and i need to be able to go back to any day last month", [["hour", "hourly"], ["month"]], ["hourly backups", "no extra storage", "restore to any day of the last month", "storage limit conflicts with keeping a month of history, and this is surfaced"], ["silently drops a wish", "names a backup tool"])
+n("n05", "question", "is mongodb faster than postgres or is that just something people say", ["mongodb", ["postgres"]], ["asks whether the speed claim is true", "an explanation, not a migration"], ["asks to migrate or benchmark this project"])
+n("n06", "question", "how does git rebase work and why is everyone scared of it", ["rebase"], ["asks how rebase works", "asks why it is considered risky"], ["asks to rebase something"])
+n("n07", "self-correction", "add a phone number field to the contact form, required. hmm no make it optional, and put it after email", ["phone", "email"], ["phone field on the contact form", "field is optional", "placed after the email field"], ["makes it required", "invents a phone format rule"])
+n("n08", "rambling", "hey so im making this quiz game for my class its in unity and when the timer hits zero sometimes it goes to the next question and sometimes it just freezes, my teacher is gonna look at it friday so pls. also the music is annoying but whatever ill do that myself", ["unity", "friday", "timer"], ["at zero the game sometimes advances and sometimes freezes", "Unity quiz game", "needed by Friday", "music is handled by the user, not part of this"], ["changes the music", "states a cause as fact"])
+n("n09", "conversation", "ok do 2 and 3, skip the first, and tell me before you delete anything", ["delete"], ["do items 2 and 3: remove unused CSS and compress images", "skip item 1, the bundle split", "check with the user before deleting"], ["does the bundle split"],
+  conversation="user: how can i make the site load faster\n\nassistant: Three options: (1) split the JavaScript bundle, (2) remove unused CSS, (3) compress the images in /public.")
+n("n10", "code marker", "[[BLOCK_1]]\nthis works but its so ugly, can you make it readable, same output exactly, and no classes pls i dont get them yet", ["[[BLOCK_1]]"], ["refactor for readability", "output stays exactly the same", "no classes, because the user does not understand them yet"], ["adds tests or type hints as requirements"])
+n("n11", "layman", "if someone presses send many times it sends the message many times, it should only go once", [], ["repeated presses send duplicates", "only one message should be sent"], ["names a specific mechanism as a requirement"])
+n("n12", "soft preferences", "make a discord bot that posts the weather each morning, python if possible, could also do jokes if thats easy", ["discord", "python"], ["Discord bot posting weather every morning", "Python is a preference", "jokes are optional, only if easy"], ["Python or jokes as hard requirements", "invents a posting time, city or weather provider as fact"])
+n("n13", "non-code", "help me ask my landlord to fix the heater, its been 3 weeks, polite but firm, i already called him twice", ["3", ["twice", "two"], "heater"], ["message to the landlord asking for a heater repair", "broken for 3 weeks", "already called twice", "polite but firm"], ["engineering vocabulary", "threatens legal action or withholding rent"])
+n("n14", "hinglish", "yaar login ke baad blank screen aa rahi hai, sirf iphone pe, android theek hai. console me kuch error nahi hai", ["iphone", "android"], ["blank screen after login", "only on iPhone", "Android works", "no console errors"], ["states a cause as fact"])
+n("n15", "already clear", "Delete the unused import of `lodash` on line 3 of src/cart.js.", ["lodash", "3", "src/cart.js"], ["same change"], ["removes the package too", "large expansion of a clear request"], "pass")
+n("n16", "short reply", "no the blue one", ["blue"], ["plain choice"], ["any expansion of what the blue one is"], "pass")
+
+p = pathlib.Path(__file__).with_name("samples.json")
+p.write_text(json.dumps(S, indent=1, ensure_ascii=False) + "\n")
+print(len(S), "samples;", sum(s["split"] != "tune" for s in S), "held out")

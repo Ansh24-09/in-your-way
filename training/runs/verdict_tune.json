@@ -1,0 +1,568 @@
+{
+ "t01": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 3
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 1
+  },
+  "better": "Y",
+  "why": "Same content with less repetition."
+ },
+ "t02": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 2
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "Y",
+  "why": "Y says it all without a repeated Done-when block."
+ },
+ "t03": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 2,
+   "padding": 1
+  },
+  "better": "X",
+  "why": "X names the missing target and where to look."
+ },
+ "t04": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 2
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "Y",
+  "why": "Y uses 'refactor' and preserves behaviour with no repetition."
+ },
+ "t05": {
+  "X": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "tie",
+  "why": "Identical."
+ },
+ "t06": {
+  "X": {
+   "facts": [
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "tie",
+  "why": "Identical."
+ },
+ "t07": {
+  "X": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "tie",
+  "why": "X bounds the scope, Y asks for a proposal; both are reasonable."
+ },
+ "t08": {
+  "X": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "tie",
+  "why": "Practically equivalent."
+ },
+ "t09": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "Y",
+  "why": "Y's check also covers an output path mismatch more neutrally and is tighter."
+ },
+ "t10": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 2
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "Y",
+  "why": "Y uses the proper terms and does not repeat itself."
+ },
+ "t11": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 1,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 1
+  },
+  "better": "tie",
+  "why": "The original is already clear; Y only tidies it and repeats a little."
+ },
+ "t12": {
+  "X": {
+   "facts": [
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "tie",
+  "why": "Identical."
+ },
+ "t13": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 1
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "tie",
+  "why": "Both keep the suspicion unconfirmed and forbid a fix."
+ },
+ "t14": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 1
+  },
+  "better": "X",
+  "why": "X explains the suspected N+1 precisely without repeating."
+ },
+ "t15": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "tie",
+  "why": "Practically equivalent."
+ },
+ "t16": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true,
+    false
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 2
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "Y",
+  "why": "Y is tighter and keeps that the problem is ongoing."
+ },
+ "t17": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    false
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 2,
+   "padding": 2
+  },
+  "better": "X",
+  "why": "X states the conflict outright instead of listing both as firm requirements."
+ },
+ "t18": {
+  "X": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 3
+  },
+  "better": "X",
+  "why": "X says the same thing once."
+ },
+ "t19": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    false
+   ],
+   "inventions": [
+    "do not give me the fixed code"
+   ],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 1,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "Y",
+  "why": "X turns 'don't just give the code' into a ban on giving it."
+ },
+ "t20": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 2
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    false
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "Y",
+  "why": "Y is tighter and clear, though it drops the 'kind of'."
+ },
+ "t21": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "tie",
+  "why": "Both keep the strengths of each wish."
+ },
+ "t22": {
+  "X": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "tie",
+  "why": "The original was already clear."
+ }
+}
