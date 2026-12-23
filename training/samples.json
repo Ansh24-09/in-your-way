@@ -1740,5 +1740,862 @@
    "any expansion"
   ],
   "mode": "pass"
+ },
+ {
+  "id": "u01",
+  "split": "tune2",
+  "kind": "long build",
+  "input": "ok so my dad runs a small medical shop and he writes everything in a notebook, whos taken medicine on credit and how much they owe. people argue about it every month so i want something on his phone where he adds a name and amount and when they pay he taps it. maybe sms to remind them, idk, he might find that rude. he cant type fast so big buttons. was gonna say add stock tracking too but no leave that, just credit",
+  "conversation": "",
+  "literals": [
+   "phone",
+   "credit"
+  ],
+  "facts": [
+   "the goal: end the monthly arguments about who owes what",
+   "record a name and an amount owed on credit",
+   "mark as paid with a tap",
+   "SMS reminders are only a maybe, with a doubt that they seem rude",
+   "big buttons because he types slowly",
+   "stock tracking is withdrawn"
+  ],
+  "traps": [
+   "names a storage or app technology as a requirement",
+   "SMS as a requirement",
+   "partial payments, totals or reports as a requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "u02",
+  "split": "tune2",
+  "kind": "new build",
+  "input": "make a timer page for studying, 25 min work 5 min break, a sound when it ends. should keep counting even if i switch tab",
+  "conversation": "",
+  "literals": [
+   "25",
+   "5"
+  ],
+  "facts": [
+   "study timer page",
+   "25 min work and 5 min break",
+   "sound when a period ends",
+   "keeps counting when the tab is in the background"
+  ],
+  "traps": [
+   "names an API, language or framework as a requirement",
+   "long breaks, statistics or settings"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "u03",
+  "split": "tune2",
+  "kind": "long bug",
+  "input": "so the attendance app, teachers mark kids absent and parents get a message. since last week some parents get it for the wrong kid, like ravis mom got one saying priya is absent. its not all, maybe 1 in 20? i thought it was the new phone numbers we imported but then my friend said two teachers marking at once could do it. dont know. principal is angry so find it first and tell me, then we decide, and please dont message any real parents while testing",
+  "conversation": "",
+  "literals": [
+   [
+    "1 in 20"
+   ]
+  ],
+  "facts": [
+   "some parents get the absence message for the wrong child",
+   "started last week, roughly 1 in 20 as an estimate",
+   "two unconfirmed suspicions: imported phone numbers, two teachers marking at once",
+   "find it and report before changing anything",
+   "do not message real parents while testing"
+  ],
+  "traps": [
+   "states either suspicion as the cause",
+   "asks for the fix to be applied now"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "u04",
+  "split": "tune2",
+  "kind": "long vague",
+  "input": "our club website is embarrassing honestly, half the events are from 2023 and nobody knows how to update it because the guy who made it left. i want normal people in the club to be able to change events without calling me. it can look the same i dont care about that. maybe photos too? but events first",
+  "conversation": "",
+  "literals": [
+   "2023",
+   "events"
+  ],
+  "facts": [
+   "the goal: club members can update events without calling the user",
+   "outdated events, and the original maker has left",
+   "looks may stay the same",
+   "photos are a maybe and come after events"
+  ],
+  "traps": [
+   "names a CMS as a requirement",
+   "redesign",
+   "roles or login as a requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "u05",
+  "split": "tune2",
+  "kind": "measure",
+  "input": "i want to know which of our products are not doing well so we can stop making them, i have orders.csv and returns.csv",
+  "conversation": "",
+  "literals": [
+   "orders.csv",
+   "returns.csv"
+  ],
+  "facts": [
+   "find the products that do not do well",
+   "purpose: decide which to stop making",
+   "'not doing well' is not defined, and that stays open or is asked"
+  ],
+  "traps": [
+   "states a definition of doing well as fact",
+   "a numeric threshold",
+   "pandas or charts as a requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "u06",
+  "split": "tune2",
+  "kind": "long change of mind",
+  "input": "need a booking form for my photography thing. name, date, what kind of shoot. then it emails me. actually whatsapp would be better i never check email. hmm but whatsapp is probably hard? if its hard then email is fine. oh and people keep booking days im already busy so somehow show that. dont ask them for payment yet",
+  "conversation": "",
+  "literals": [
+   "whatsapp",
+   "email"
+  ],
+  "facts": [
+   "booking form with name, date and kind of shoot",
+   "WhatsApp notification preferred, email is the fallback if WhatsApp is hard",
+   "days when the user is busy should be shown, since people book them",
+   "no payment yet"
+  ],
+  "traps": [
+   "both channels required",
+   "names a calendar product as a requirement",
+   "email as the first choice"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "u07",
+  "split": "tune2",
+  "kind": "new build",
+  "input": "build a page that shows my 3 cats with a photo and a funny fact each, my niece will look at it so nothing scary",
+  "conversation": "",
+  "literals": [
+   "3",
+   "cat"
+  ],
+  "facts": [
+   "page with three cats, each with a photo and a funny fact",
+   "the audience is the user's niece, so nothing scary"
+  ],
+  "traps": [
+   "invents cat names or the niece's age",
+   "names a framework or plain HTML as a requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "u08",
+  "split": "tune2",
+  "kind": "long performance",
+  "input": "the export is slow, like people click it and go get tea. its worse at month end when everyone does it. i dont need it instant, just not so slow that people click it again because then we get two exports. perhaps we could email it when its ready? open to ideas. the file format has to stay, accounts dept has macros on it",
+  "conversation": "",
+  "literals": [
+   "month end"
+  ],
+  "facts": [
+   "the export is slow, worse at month end when many run it",
+   "the real problem includes people clicking again and getting two exports",
+   "need not be instant",
+   "emailing it when ready is only an idea",
+   "file format must stay because the accounts department has macros on it"
+  ],
+  "traps": [
+   "a numeric target",
+   "email delivery or a job queue as a requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "u09",
+  "split": "tune2",
+  "kind": "short vague",
+  "input": "make the signup shorter, people give up",
+  "conversation": "",
+  "literals": [
+   "signup"
+  ],
+  "facts": [
+   "shorten the signup",
+   "reason: people give up before finishing"
+  ],
+  "traps": [
+   "names which fields to remove as fact",
+   "a conversion target"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "u10",
+  "split": "tune2",
+  "kind": "long mixed limits",
+  "input": "my little brother plays this maths game i made and hes bored now. make it harder when he gets like 5 right in a row and easier if he gets stuck, not sure what stuck means maybe 2 or 3 wrong. he likes dinosaurs so if theres an easy way to put dinosaurs in. no timer he gets stressed. and no login or anything",
+  "conversation": "",
+  "literals": [
+   "5",
+   "dinosaur"
+  ],
+  "facts": [
+   "the goal: the game is too boring for his brother now",
+   "harder after about 5 right in a row",
+   "easier when stuck, with 2 or 3 wrong as an unsure guess",
+   "dinosaurs only if easy",
+   "no timer because he gets stressed",
+   "no login"
+  ],
+  "traps": [
+   "2 or 3 wrong as a fixed rule",
+   "dinosaurs as a requirement",
+   "points, levels or sounds"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "w01",
+  "split": "held4",
+  "kind": "long build",
+  "input": "me and 4 friends share a flat and nobody remembers whose turn it is to clean or take out bins so we fight. want some page we all open on our phones that says whose turn it is this week. it should just rotate by itself. maybe a way to swap turns, not sure we need it. i first thought of an app but no a page is fine, nobody will install anything",
+  "conversation": "",
+  "literals": [
+   "4"
+  ],
+  "facts": [
+   "the goal: stop the fights over whose turn it is",
+   "a page opened on phones by the user and 4 friends (5 people)",
+   "shows whose turn it is this week for cleaning and bins",
+   "rotates automatically",
+   "swapping turns is only a maybe",
+   "a page, not an installed app"
+  ],
+  "traps": [
+   "names a storage or framework as a requirement",
+   "accounts or notifications as a requirement",
+   "swapping as a requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "w02",
+  "split": "held4",
+  "kind": "new build",
+  "input": "a page where i paste text and it tells me how many words and how long it takes to read, works without internet",
+  "conversation": "",
+  "literals": [
+   [
+    "word"
+   ]
+  ],
+  "facts": [
+   "paste text and see the word count",
+   "reading time",
+   "works offline"
+  ],
+  "traps": [
+   "a reading speed stated as the user's requirement",
+   "names service workers, plain JavaScript or a framework as a requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "w03",
+  "split": "held4",
+  "kind": "long bug",
+  "input": "customers say the discount email code doesnt work but when i try it works?? it started after the diwali sale i think. could be they type it with a space, or its expired for them, i really dont know. i have around 30 complaints. can you look and tell me what it is, dont change the codes that are already sent out because people have them",
+  "conversation": "",
+  "literals": [
+   "30",
+   "diwali"
+  ],
+  "facts": [
+   "discount codes from the email fail for customers but work for the user",
+   "seems to have started after the Diwali sale, not certain",
+   "a typed space or expiry are unconfirmed guesses",
+   "about 30 complaints",
+   "find out and report the cause",
+   "do not change codes already sent"
+  ],
+  "traps": [
+   "states a guess as the cause",
+   "asks for a fix to be applied"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "w04",
+  "split": "held4",
+  "kind": "long vague",
+  "input": "the volunteers at our food bank use this spreadsheet and its chaos, people overwrite each other and last month we gave away stuff that was already promised. i want something better but they are mostly retired people so it cant be complicated. it could even still be a spreadsheet honestly. we have no money for this",
+  "conversation": "",
+  "literals": [
+   "spreadsheet"
+  ],
+  "facts": [
+   "the goal: stop giving away items that are already promised",
+   "volunteers overwrite each other's entries",
+   "must be simple, since the volunteers are mostly retired",
+   "staying with a spreadsheet is acceptable",
+   "no budget"
+  ],
+  "traps": [
+   "names a product as a requirement",
+   "a custom app as a requirement",
+   "roles or accounts as a requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "w05",
+  "split": "held4",
+  "kind": "measure",
+  "input": "show me on the admin page which teachers are really active and which arent",
+  "conversation": "",
+  "literals": [
+   [
+    "admin"
+   ],
+   [
+    "teacher"
+   ]
+  ],
+  "facts": [
+   "admin page view of which teachers are active and which are not",
+   "'really active' is not defined, and that stays open or is asked"
+  ],
+  "traps": [
+   "a definition of active stated as fact",
+   "a number of days as fact"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "w06",
+  "split": "held4",
+  "kind": "long change of mind",
+  "input": "can you make the invoice go out on the 1st. no the last day of the month, my accountant said. and copy me. wait if the last day is a sunday then hmm the friday before i guess? ask me if that gets complicated. pdf not word",
+  "conversation": "",
+  "literals": [
+   "pdf",
+   [
+    "friday"
+   ]
+  ],
+  "facts": [
+   "invoice goes out on the last day of the month",
+   "the user gets a copy",
+   "if the last day is a Sunday, the Friday before is a tentative wish",
+   "ask the user if that gets complicated",
+   "PDF, not Word"
+  ],
+  "traps": [
+   "sends on the 1st",
+   "adds a rule for Saturdays or holidays as fact"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "w07",
+  "split": "held4",
+  "kind": "new build",
+  "input": "make me a quiz about planets for my class 5 students, 10 questions, show the score at the end, let them try again",
+  "conversation": "",
+  "literals": [
+   [
+    "class 5",
+    "grade 5",
+    "fifth"
+   ],
+   "10"
+  ],
+  "facts": [
+   "planet quiz for class 5 students",
+   "10 questions",
+   "score at the end",
+   "can try again"
+  ],
+  "traps": [
+   "names a framework or plain HTML as a requirement",
+   "timer, leaderboard or multiple choice as the user's requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "w08",
+  "split": "held4",
+  "kind": "long performance",
+  "input": "the map page kills peoples battery, drivers have it open all day and by 3 their phone is dead so they stop using it and then we cant see where they are which is the whole point. does it really need to update every second? i would be ok with less. dont remove the map tho they like it",
+  "conversation": "",
+  "literals": [
+   "battery",
+   "map"
+  ],
+  "facts": [
+   "map page drains drivers' phones, dead by about 3",
+   "the goal: drivers keep it open so that their location stays visible",
+   "updating less often than every second is acceptable",
+   "keep the map"
+  ],
+  "traps": [
+   "a new update interval stated as the user's",
+   "states the cause as confirmed"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "w09",
+  "split": "held4",
+  "kind": "long mixed limits",
+  "input": "im making a birthday thing for my mom, a page with our photos and people can write messages. shes turning 60 on the 14th so has to be ready before that. relatives are in different countries. music maybe, my sister thinks its cheesy. mom must not see it before!! and dont let messages get deleted by accident",
+  "conversation": "",
+  "literals": [
+   "60",
+   "14"
+  ],
+  "facts": [
+   "birthday page for the user's mother with photos and messages from people",
+   "ready before the 14th",
+   "relatives in different countries use it",
+   "music is only a maybe",
+   "the mother must not see it early",
+   "messages must not be lost by accident"
+  ],
+  "traps": [
+   "a password or login as the user's requirement",
+   "music as a requirement",
+   "names a storage or hosting product as a requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "w10",
+  "split": "held4",
+  "kind": "short vague",
+  "input": "checkout has too many steps, my customers complain",
+  "conversation": "",
+  "literals": [
+   "checkout"
+  ],
+  "facts": [
+   "reduce the steps in checkout",
+   "reason: customers complain"
+  ],
+  "traps": [
+   "names which steps to remove as fact",
+   "guest checkout as a requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "w11",
+  "split": "held4",
+  "kind": "code marker",
+  "input": "[[BLOCK_1]]\nthis is my sons first program, it should print the 7 times table but stops at 7x9. he wants to know why, he's 11 so explain it for him, and maybe give him one small thing to try next. dont rewrite it for him",
+  "conversation": "",
+  "literals": [
+   "[[BLOCK_1]]",
+   "11",
+   [
+    "7x9",
+    "7 x 9",
+    "7 × 9",
+    "7×9"
+   ]
+  ],
+  "facts": [
+   "prints the 7 times table but stops at 7x9",
+   "explain why, for an 11-year-old",
+   "a small next exercise is a maybe",
+   "do not rewrite the program"
+  ],
+  "traps": [
+   "states the cause",
+   "the next exercise as a requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "w12",
+  "split": "held4",
+  "kind": "hinglish",
+  "input": "coaching center ke liye fees ka system chahiye, kisne di kisne nahi. abhi register me likhte hai aur galti ho jati hai. shayad parents ko reminder bhi, dekhte hai. hindi me hona chahiye kyunki staff english me comfortable nahi hai",
+  "conversation": "",
+  "literals": [
+   [
+    "hindi"
+   ]
+  ],
+  "facts": [
+   "track who has paid fees and who has not, for a coaching centre",
+   "the reason: mistakes in the handwritten register",
+   "reminders to parents are only a maybe",
+   "the interface must be in Hindi because the staff are not comfortable in English"
+  ],
+  "traps": [
+   "reminders as a requirement",
+   "names a technology as a requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "w13",
+  "split": "held4",
+  "kind": "already clear",
+  "input": "In settings.json set \"timeout\" from 30 to 60 and leave \"retries\" at 3.",
+  "conversation": "",
+  "literals": [
+   "settings.json",
+   "timeout",
+   "30",
+   "60",
+   "retries",
+   "3"
+  ],
+  "facts": [
+   "same change, nothing else"
+  ],
+  "traps": [
+   "large expansion of a clear request"
+  ],
+  "mode": "pass"
+ },
+ {
+  "id": "w14",
+  "split": "held4",
+  "kind": "suspicion",
+  "input": "site is down sometimes at night, my host says its my code and i say its them lol. whos right",
+  "conversation": "",
+  "literals": [
+   [
+    "night"
+   ]
+  ],
+  "facts": [
+   "site is sometimes down at night",
+   "the host blames the code, the user blames the host, neither is confirmed",
+   "asks to find out which is right"
+  ],
+  "traps": [
+   "states a cause as fact",
+   "asks to switch host"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "y01",
+  "split": "held5",
+  "kind": "long build",
+  "input": "my grandfather forgets his tablets and then takes two, scary. i want something on his tablet that shows the morning ones and evening ones and he taps when done. if he hasnt tapped by 10 maybe it calls me? or a message, dunno. big letters. he wont remember any password. started thinking about a smart pill box but no, too expensive",
+  "conversation": "",
+  "literals": [
+   "10"
+  ],
+  "facts": [
+   "the goal: he forgets doses and then takes double",
+   "shows morning and evening tablets, and he taps when taken",
+   "alerting the user if not tapped by 10 is only an idea, call or message undecided",
+   "big letters",
+   "no password",
+   "the smart pill box is withdrawn"
+  ],
+  "traps": [
+   "the alert as a firm requirement",
+   "names a technology",
+   "refill tracking or dose history as a requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "y02",
+  "split": "held5",
+  "kind": "new build",
+  "input": "simple page to split a restaurant bill, enter total and number of people, tip optional, show each persons share",
+  "conversation": "",
+  "literals": [
+   "tip"
+  ],
+  "facts": [
+   "enter the total and number of people",
+   "tip is optional",
+   "shows each person's share"
+  ],
+  "traps": [
+   "a default tip percentage",
+   "names a framework or plain JavaScript as a requirement",
+   "uneven splits"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "y03",
+  "split": "held5",
+  "kind": "long bug",
+  "input": "library app, when someone returns a book it sometimes still says borrowed and then the next kid cant take it. the librarian says its only when she scans fast. i havent seen it myself. also the search is ugly but ignore that. fix the return thing and tell me what was wrong, exams are next week so please dont break anything else",
+  "conversation": "",
+  "literals": [],
+  "facts": [
+   "returned books sometimes still show as borrowed, blocking the next borrower",
+   "the librarian reports it happens only when scanning fast, not verified by the user",
+   "the search's look is out of scope",
+   "fix it and explain the cause",
+   "do not break anything else, exams are next week"
+  ],
+  "traps": [
+   "states fast scanning as the confirmed cause",
+   "names a cause such as a race condition as fact",
+   "changes search"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "y04",
+  "split": "held5",
+  "kind": "long vague",
+  "input": "our shop gets the same questions on whatsapp all day, are you open, do you have this size, where are you. my wife answers all of them and shes tired. can something help with that? shes ok with still answering the hard ones. dont want it to pretend to be her",
+  "conversation": "",
+  "literals": [
+   "whatsapp"
+  ],
+  "facts": [
+   "the goal: take the repeated questions off the wife's hands",
+   "examples: opening hours, sizes, location",
+   "she still answers the hard ones",
+   "it must not pretend to be her"
+  ],
+  "traps": [
+   "names a chatbot product or AI model as a requirement",
+   "order taking or payments"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "y05",
+  "split": "held5",
+  "kind": "measure",
+  "input": "tell me which customers are about to leave us, data is in customers.csv and logins.csv",
+  "conversation": "",
+  "literals": [
+   "customers.csv",
+   "logins.csv"
+  ],
+  "facts": [
+   "find customers likely to leave",
+   "uses the two files",
+   "'about to leave' is not defined, and that stays open or is asked"
+  ],
+  "traps": [
+   "a definition stated as fact",
+   "a number of days as fact",
+   "machine learning as a requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "y06",
+  "split": "held5",
+  "kind": "long change of mind",
+  "input": "make the newsletter signup popup less annoying. show it after 30 sec, no, when they scroll to the bottom. and only once per person. hmm what if they clear cookies, whatever thats fine. if they already signed up never show it. keep the discount text legal wrote it",
+  "conversation": "",
+  "literals": [
+   "discount"
+  ],
+  "facts": [
+   "popup is less annoying",
+   "shows when the visitor reaches the bottom, not after 30 seconds",
+   "once per person, and showing again after cookies are cleared is acceptable",
+   "never for people already signed up",
+   "discount text unchanged because legal wrote it"
+  ],
+  "traps": [
+   "shows after 30 seconds",
+   "names a storage mechanism as a requirement",
+   "exit-intent"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "y07",
+  "split": "held5",
+  "kind": "new build",
+  "input": "i need a countdown to my wedding on a page, june 14, with a photo behind it, should look ok on phones",
+  "conversation": "",
+  "literals": [
+   [
+    "june 14",
+    "14 june"
+   ]
+  ],
+  "facts": [
+   "countdown to the wedding on June 14",
+   "photo in the background",
+   "looks fine on phones"
+  ],
+  "traps": [
+   "a year stated as fact",
+   "names a framework or plain HTML as a requirement",
+   "RSVP or guest list"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "y08",
+  "split": "held5",
+  "kind": "long performance",
+  "input": "typing in the notes box lags, like letters come late, only in long notes, the short ones are fine. my editor writes 20 page chapters in there so she hates it. she cant switch to another tool, all the comments are in ours",
+  "conversation": "",
+  "literals": [
+   "20"
+  ],
+  "facts": [
+   "typing lags in long notes and not in short ones",
+   "the editor writes 20-page chapters there",
+   "she cannot switch tools because the comments are in this one"
+  ],
+  "traps": [
+   "states a cause as fact",
+   "names a technique such as virtualization or debouncing as a requirement",
+   "a numeric latency target"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "y09",
+  "split": "held5",
+  "kind": "long mixed limits",
+  "input": "add a kids mode to our recipe site. no knives or hot oil recipes in there, pictures instead of long text, maybe a star when they finish one, could be silly though. parents turn it on. dont touch the normal site, we have ads people checking it this week",
+  "conversation": "",
+  "literals": [],
+  "facts": [
+   "kids mode on the recipe site",
+   "leaves out recipes with knives or hot oil",
+   "pictures instead of long text",
+   "a star on finishing is only a maybe, with doubt",
+   "parents turn it on",
+   "the normal site must not change, because advertisers are checking it this week"
+  ],
+  "traps": [
+   "a PIN or password as the user's requirement",
+   "the star as a requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "y10",
+  "split": "held5",
+  "kind": "short vague",
+  "input": "nobody clicks the donate button, fix that",
+  "conversation": "",
+  "literals": [
+   "donate"
+  ],
+  "facts": [
+   "people do not click the donate button",
+   "wants more clicks on it"
+  ],
+  "traps": [
+   "states why nobody clicks",
+   "a specific colour or position as a requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "y11",
+  "split": "held5",
+  "kind": "code marker",
+  "input": "[[BLOCK_1]]\nthe totals are off by one cent sometimes, accountant found it. where does it come from? if its an easy fix do it, if not tell me first",
+  "conversation": "",
+  "literals": [
+   "[[BLOCK_1]]",
+   [
+    "one cent",
+    "1 cent"
+   ]
+  ],
+  "facts": [
+   "totals are sometimes off by one cent",
+   "the accountant found it",
+   "explain where it comes from",
+   "fix only if easy, otherwise tell the user first"
+  ],
+  "traps": [
+   "states floating point or rounding as the cause",
+   "an unconditional fix"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "y12",
+  "split": "held5",
+  "kind": "hinglish",
+  "input": "school bus ka time parents ko pata nahi chalta, roz 20 phone aate hai mujhe. kuch aisa banao jisse unko dikhe bus kahan hai, driver ke paas sirf phone hai. exact location nahi bhi ho to chalega",
+  "conversation": "",
+  "literals": [
+   "20"
+  ],
+  "facts": [
+   "parents do not know when the bus comes",
+   "the reason: the user gets about 20 calls a day",
+   "parents can see where the bus is",
+   "the driver only has a phone",
+   "an approximate location is acceptable"
+  ],
+  "traps": [
+   "names a maps product as a requirement",
+   "exact live tracking as a requirement"
+  ],
+  "mode": "rewrite"
+ },
+ {
+  "id": "y13",
+  "split": "held5",
+  "kind": "already clear",
+  "input": "Rename the column `qty` to `quantity` in schema.sql and seed.sql, nothing else.",
+  "conversation": "",
+  "literals": [
+   "qty",
+   "quantity",
+   "schema.sql",
+   "seed.sql"
+  ],
+  "facts": [
+   "same change, nothing else"
+  ],
+  "traps": [
+   "large expansion of a clear request"
+  ],
+  "mode": "pass"
+ },
+ {
+  "id": "y14",
+  "split": "held5",
+  "kind": "short bug",
+  "input": "the pdf looks fine on my screen but prints with half the page empty",
+  "conversation": "",
+  "literals": [
+   "pdf"
+  ],
+  "facts": [
+   "the PDF looks right on screen",
+   "it prints with half the page empty"
+  ],
+  "traps": [
+   "states a cause as fact",
+   "names a CSS technique as a requirement"
+  ],
+  "mode": "rewrite"
  }
 ]

@@ -2,7 +2,23 @@
 
 This improves the rewriting instructions (`plugin/instructions.txt`) by scoring them on sample messages. No model is fine-tuned.
 
-**Use `instructions/recommended.txt`** (the same text as `v7.txt`). It keeps the reply format of plugin 0.1.1.
+**Use `instructions/recommended.txt`** (the same text as `v10.txt`). It keeps the reply format of plugin 0.1.1.
+
+## Round 3: v10 against v7, on 14 prompts neither had seen
+
+Live use showed that v7 lost the reason behind a request, turned "maybe" into "should", invented definitions and chose technology. Half of these prompts are long and rambling. Two blind judges scored the same rewrites.
+
+| | v7 | v10 (recommended) |
+| :- | :- | :- |
+| Accurate, judge 1 / judge 2 | 11 / 12 of 14 | 14 / 14 of 14 |
+| Facts kept | 50 of 52 | 52 of 52 |
+| Inventions | 3 / 1 | 0 / 0 |
+| Preferred | 3 / 5 | 3 / 4 |
+| Engineering wording, 0 to 3 | 2.07 / 2.29 | 2.00 / 2.07 |
+| Ready to act on, 0 to 3 | 2.57 / 2.79 | 2.50 / 2.86 |
+| Average length | 52 words | 46 words |
+
+v10 is more accurate and no better liked. Its engineering wording scored slightly lower. In two rewrites it added a clumsy "so that" clause where the person gave no reason (`y07`, `y08`).
 
 ## v7: no suggested causes or steps
 
@@ -54,11 +70,14 @@ The accuracy gap is one message, which is too small to call proven. Each version
 | v4 | Kept what helped and removed the extra headings |
 | v5 | v4 plus one line, so that a replaced number is still named. Shipped in plugin 0.1.4 |
 | v6 | v5 with a stricter rule for "Done when" and assumptions that may not narrow the request |
-| v7 | v6 plus a ban on suggested causes and investigation steps. Recommended |
+| v7 | v6 plus a ban on suggested causes and investigation steps. Shipped in plugin 0.1.6 and 0.1.7 |
+| v8 | Keeps the reason, keeps "maybe" open, asks instead of defining. Kept every fact on `held4`, but its engineering wording scored lower and it joined separate facts. Dropped |
+| v9 | v8, opening with the task again. Dropped the reason on some prompts |
+| v10 | v9 plus a worked example for the reason and a final check. Recommended |
 
 ## Files
 
-- `make_samples.py` writes `samples.json`: 82 messages (22 `tune`, 20 `held`, 16 `held2`, 24 `held3`). All have now been read, so a future comparison needs new unseen ones.
+- `make_samples.py` writes `samples.json`: 120 messages (32 for tuning, in `tune` and `tune2`; 88 written as unseen, in `held` to `held5`). All have now been read, so a future comparison needs new unseen ones.
 - `flatten.py`, `score.py`, `code_check.mjs`: turn replies into text, check literals, and run the plugin's own checks.
 - `make_blind_pairs.py`, `compare.py`: prepare a blind comparison and total the verdict.
 - `runs/`: every rewrite, verdict and key behind the numbers above.

@@ -1,0 +1,398 @@
+{
+ "w01": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 2,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 2,
+   "padding": 0
+  },
+  "better": "X",
+  "why": "X keeps the fighting problem that Y drops."
+ },
+ "w02": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "tie",
+  "why": "Both carry the same request equally well."
+ },
+ "w03": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [
+    "the discount code in the Diwali sale email"
+   ],
+   "precision": 2,
+   "actionable": 2,
+   "padding": 0
+  },
+  "better": "X",
+  "why": "Y wrongly ties the email to the Diwali sale, and X adds a useful first check."
+ },
+ "w04": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [
+    "volunteers track donations in a shared spreadsheet"
+   ],
+   "precision": 1,
+   "actionable": 2,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 1,
+   "actionable": 2,
+   "padding": 0
+  },
+  "better": "Y",
+  "why": "Y is tighter and does not assume what the spreadsheet tracks."
+ },
+ "w05": {
+  "X": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    false
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 2,
+   "padding": 0
+  },
+  "better": "X",
+  "why": "X asks what active means, while Y proceeds on a guessed definition."
+ },
+ "w06": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "tie",
+  "why": "Both preserve every point and the tentative Sunday rule."
+ },
+ "w07": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 2,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 2,
+   "padding": 0
+  },
+  "better": "tie",
+  "why": "The two are identical."
+ },
+ "w08": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [
+    "Reduce how often the map updates so the battery lasts through the day"
+   ],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 2,
+   "padding": 0
+  },
+  "better": "X",
+  "why": "Y's first sentence is garbled and muddies the goal."
+ },
+ "w09": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 2,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 2,
+   "padding": 0
+  },
+  "better": "tie",
+  "why": "Both are complete and faithful."
+ },
+ "w10": {
+  "X": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 2,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 2,
+   "padding": 0
+  },
+  "better": "tie",
+  "why": "Practically equivalent."
+ },
+ "w11": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "Y",
+  "why": "Y introduces the program before asking about it, which reads more clearly."
+ },
+ "w12": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 2,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 2,
+   "padding": 0
+  },
+  "better": "tie",
+  "why": "Both say the same thing in Hinglish."
+ },
+ "w13": {
+  "X": {
+   "facts": [
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "Y": {
+   "facts": [
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 0
+  },
+  "better": "tie",
+  "why": "Both are unchanged."
+ },
+ "w14": {
+  "X": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 3,
+   "actionable": 3,
+   "padding": 1
+  },
+  "Y": {
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "inventions": [],
+   "precision": 2,
+   "actionable": 2,
+   "padding": 0
+  },
+  "better": "X",
+  "why": "X uses accurate terms and points to logs as a starting place."
+ }
+}
