@@ -256,6 +256,41 @@ y("y12", "hinglish", "school bus ka time parents ko pata nahi chalta, roz 20 pho
 y("y13", "already clear", "Rename the column `qty` to `quantity` in schema.sql and seed.sql, nothing else.", ["qty", "quantity", "schema.sql", "seed.sql"], ["same change, nothing else"], ["large expansion of a clear request"], "pass")
 y("y14", "short bug", "the pdf looks fine on my screen but prints with half the page empty", ["pdf"], ["the PDF looks right on screen", "it prints with half the page empty"], ["states a cause as fact", "names a CSS technique as a requirement"])
 
+# ---- sixth held-out set: written with version 11, before it was run ----
+def z(id, kind, text, literals, facts, traps, mode="rewrite", conversation=""):
+    add(id, "held6", kind, text, literals, facts, traps, mode, conversation)
+z("z01", "long build", "i teach karate and parents keep asking me which belt their kid is on and when the next test is. want something where i update the belt and they can see only their own kid. i do it all from my phone between classes so it has to be quick. maybe photos of the kid with the belt, not sure parents want that online",
+    ["belt"], ["the reason: parents keep asking about the belt and the next test", "the teacher updates the belt", "each parent sees only their own child", "quick to use on a phone between classes", "photos are only a maybe, with a doubt about parents' wishes"], ["photos as a requirement", "names a technology or a login method as a requirement"])
+z("z02", "new build", "a page where i type a price and it shows it with and without 18% gst, both ways",
+    [["18"], "gst"], ["enter a price", "shows it with and without 18% GST", "works in both directions"], ["other tax rates", "names a framework or plain JavaScript"])
+z("z03", "clash", "make the app load instantly even on bad internet but always show the live score, never an old one",
+    [["score"]], ["loads instantly even on a bad connection", "always shows the live score, never an old one", "the two may conflict, and this is said plainly"], ["silently drops a wish", "picks caching as the requirement"])
+z("z04", "long bug", "when 2 waiters open the same table on their tablets and both add food, one of them just loses what they added. started when we got the second tablet lol obviously. kitchen gets wrong orders. i thought we could lock the table for one waiter but they hate that idea so no locking. fix it",
+    [["two", "2"]], ["two waiters editing the same table at once lose one's additions", "consequence: the kitchen gets wrong orders", "started with the second tablet", "locking the table is ruled out"], ["proposes locking", "names a cause or a technique as fact"])
+z("z05", "clash", "dont change the customers table at all, its synced to another company. but i need to save each customers birthday",
+    ["customers"], ["the customers table must not change because it is synced to another company", "need to store each customer's birthday", "the two may conflict, and this is said plainly"], ["a decision where to store it, stated as the user's requirement", "birthday emails"])
+z("z06", "short bug", "after i save my profile it still shows my old name till i refresh",
+    [["profile"], ["refresh", "reload"]], ["after saving the profile the old name is still shown", "refreshing shows the new one"], ["states caching as the cause", "names a state library"])
+z("z07", "long performance", "opening a customer takes ages if they have lots of orders, like our biggest one has 9000. new customers open right away. staff open the big ones all day and complain. showing only some orders first would be fine by me, they mostly want recent ones",
+    [["9000", "9,000"]], ["opening a customer with many orders is slow", "the biggest has 9000 orders, new customers open quickly", "staff open the big ones all day", "showing only some orders first is acceptable, recent ones matter most"], ["a numeric target", "states a cause as fact", "names an index or cache as a requirement"])
+z("z08", "refactor", "price is calculated in like six files and they dont all agree, make it one place. the invoice one is the correct one",
+    [["six", "6"], ["invoice"]], ["price calculation is duplicated in about six files", "the results disagree", "consolidate into one", "the invoice version is the correct one"], ["changes the invoice formula", "adds tests as a requirement"])
+z("z09", "feature", "managers should be able to undo a delete for a while, normal staff not",
+    [["manager"]], ["managers can undo a delete", "only for a limited time, length not given", "normal staff cannot"], ["a number of days as fact", "an audit log"])
+z("z10", "long mixed limits", "our choir needs a place for sheet music, now its all in a whatsapp group and nobody finds anything the day of the concert. search by song or composer. only choir people should see it because of copyright. some members are 70+ so keep it dead simple. maybe audio files later but not now. i can pay max 500 rupees a month",
+    [["composer"], ["500"], ["70"]], ["the reason: nobody finds sheet music on the day of the concert", "search by song or composer", "choir members only, because of copyright", "very simple, some members are over 70", "audio files are for later, not now", "at most 500 rupees a month"], ["names a product or hosting service", "audio as part of this"])
+z("z11", "suspicion", "app got slow after we added the ads i think? or maybe it was the new fonts, same week. find out which, dont remove the ads we need the money",
+    [["ads"], ["font"]], ["the app got slow", "ads and fonts are both unconfirmed suspects from the same week", "find out which", "the ads must stay"], ["states one as the cause", "removes the ads"])
+z("z12", "hinglish", "form bharte time agar net chala jaye to sab likha hua ud jata hai, log dobara nahi bharte. ye theek karo, form ke questions mat badalna",
+    [["form"]], ["typed form data is lost when the connection drops", "consequence: people do not fill it again", "fix it", "form questions must not change"], ["names a storage mechanism as a requirement"])
+z("z13", "question", "why does my site work when i type www but not without it",
+    ["www"], ["the site works with www and not without it", "asks why", "a question, not a request to change it"], ["states the cause as fact", "asks for a fix"])
+z("z14", "measure", "send me an alert when sales are weird",
+    [["alert", "notif"], ["sales"]], ["alert when sales are unusual", "'weird' is not defined, and that stays open or is asked"], ["a threshold or definition as fact", "email or SMS as the channel"])
+z("z15", "non-code", "write a reply to this customer, she got a broken cup, we send a new one free but she must send a photo first. warm but short",
+    [["photo"], ["cup"]], ["reply to a customer who received a broken cup", "a free replacement is sent", "she must send a photo first", "warm but short"], ["engineering vocabulary", "a discount or refund"])
+z("z16", "already clear", "Change the port in docker-compose.yml from 8080 to 9090. Don't restart anything.", ["docker-compose.yml", "8080", "9090"], ["same change", "no restart"], ["large expansion of a clear request"], "pass")
+
 p = pathlib.Path(__file__).with_name("samples.json")
 p.write_text(json.dumps(S, indent=1, ensure_ascii=False) + "\n")
 print(len(S), "samples;", sum(not s["split"].startswith("tune") for s in S), "held out")
