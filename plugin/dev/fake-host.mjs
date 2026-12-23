@@ -29,7 +29,13 @@ export function createHost({ options = {}, replies = [], messages = [], store = 
     },
     session: { messages: async () => messages },
     command: { register: async spec => void log.commands.push(spec) },
-    ui: { toast: text => void log.toasts.push(text), log: text => void log.logs.push(text) },
+    ui: {
+      invalidate: () => {},
+      resolve: () => Object.fromEntries(
+        ['Box', 'Button', 'Text'].map(type => [type, ({ children = [], ...props }) => ({ type, props, children })]),
+      ),
+      toast: text => void log.toasts.push(text), log: text => void log.logs.push(text),
+    },
     model: {
       complete: async request => {
         log.requests.push(request)
@@ -53,6 +59,9 @@ export function createHost({ options = {}, replies = [], messages = [], store = 
 
   return {
     log,
+    /** What the band above the prompt box draws, or undefined. */
+    band: (props = {}) =>
+      fire('ui.render', { component: 'AbovePrompt', props: { hasSurvey: false, ...props } }, async () => undefined),
     start: () => fire('session.start', {}, async () => ({ cwd: '/work' })),
     command: (command, args = '') => fire('command.run', { command, args, origin: { kind: 'composer' } }, async () => ({})),
     submit: (text, extra = {}) =>

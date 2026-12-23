@@ -52,6 +52,29 @@ test('sharpen: works while the tool is off and on short prompts', async () => {
   assert.equal((await host.submit('sharpen: fix login')).text, SHARP)
 })
 
+test('the band shows what Claude received, until it is hidden', async () => {
+  const host = createHost({ replies: [rewrite(SHARP), { action: 'unchanged', prompt: '', limits: [] }] })
+  assert.equal(await host.band(), undefined)
+  await host.submit(ROUGH)
+  const band = await host.band()
+  assert.equal(band.children[1].children[0], SHARP)
+  assert.equal(await host.band({ hasSurvey: true }), undefined)
+  band.children.at(-1).props.onPress()
+  assert.equal(await host.band(), undefined)
+  await host.submit(ROUGH)
+  assert.match((await host.band()).children[0].children[0], /already clear/)
+  await host.submit('yes')
+  assert.equal(await host.band(), undefined)
+})
+
+test('/sharpen last shows both wordings', async () => {
+  const host = createHost({ replies: [rewrite(SHARP)] })
+  assert.match((await host.command('sharpen', 'last')).text, /No prompt/)
+  await host.submit(ROUGH)
+  const { text } = await host.command('sharpen', 'last')
+  assert.ok(text.includes(ROUGH) && text.includes(SHARP))
+})
+
 test('a mistyped command is sharpened without its prefix', async () => {
   const host = createHost({ replies: [rewrite(SHARP)] })
   assert.equal((await host.submit('/sharpen-I want the login fixed')).text, SHARP)

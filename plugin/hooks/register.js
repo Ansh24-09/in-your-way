@@ -8,7 +8,11 @@ import {
 const FIRST_TRY_MS = 20000
 const RETRY_MS = 12000
 
+// Longer briefs are cut in the band above the prompt box; /sharpen last has it all
+const BAND_CHARS = 700
+
 const USAGE = [
+  '/sharpen last: show the last prompt as you typed it and as Claude received it',
   '/sharpen on: rewrite every prompt',
   '/sharpen off: send prompts as typed',
   '/sharpen-preview <text>: show the rewrite without sending it',
@@ -103,6 +107,10 @@ async function sharpen($, text, { model, attachmentCount }) {
 export function register(on, options) {
   // Holds the /sharpen choice for this session when it can't be saved
   const session = { choice: undefined }
+  // What the band above the prompt box says about the latest prompt, and the last rewrite.
+  // The app can go on showing a message as typed, so the band is where the rewrite is seen.
+  let band
+  let last
   const model = String(options.model || '').trim() || 'haiku'
   const minWords = Number(options.min_words) || 3
 
@@ -110,8 +118,8 @@ export function register(on, options) {
     try {
       await $.command.register({
         name: 'sharpen',
-        description: 'Turn prompt sharpening on or off, or show its state',
-        argumentHint: '[on|off]',
+        description: 'Turn prompt sharpening on or off, or show the last rewrite',
+        argumentHint: '[on|off|last]',
       })
       await $.command.register({
         name: 'sharpen-preview',
@@ -131,20 +139,60 @@ export function register(on, options) {
       { enabled: await isEnabled($, options, session), minWords },
     )
     if (choice.action === 'pass') {
+      if (band && choice.reason !== 'not-typed') {
+        band = undefined
+        $.ui.invalidate('ui.render')
+      }
       return next(choice.text === e.text ? e : { ...e, text: choice.text })
     }
 
+    band = { title: 'Sharpening your prompt…' }
+    $.ui.invalidate('ui.render')
     const result = await sharpen($, choice.text, { model, attachmentCount: e.attachments?.length ?? 0 })
     if (result.status === 'rewritten') {
-      $.ui.toast('Prompt sharpened. Start with raw: to skip.')
+      last = { typed: choice.text, sent: result.text }
+      band = { title: 'Claude received this in place of your message:', body: result.text }
+    } else {
+      band = {
+        title: 'Sent as typed: ' + (result.status === 'failed' ? FAILURES[result.reason] : 'it was already clear') + '.',
+      }
+    }
+    $.ui.invalidate('ui.render')
+    if (result.status === 'rewritten') {
       return next({ ...e, text: result.text, context: [...(e.context ?? []), result.note] })
     }
     if (result.status === 'failed') $.ui.toast('Sent as typed: ' + FAILURES[result.reason] + '.')
     return next(choice.text === e.text ? e : { ...e, text: choice.text })
   })
 
+  on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
+    if (!band || e.props.hasSurvey) return next(e)
+    const { Box, Button, Text } = $.ui.resolve(e)
+    const { title, body } = band
+    const children = [Text({ bold: true, children: [title] })]
+    if (body) {
+      const isCut = body.length > BAND_CHARS
+      children.push(Text({ children: [isCut ? body.slice(0, BAND_CHARS) + '… (/sharpen last shows all of it)' : body] }))
+    }
+    children.push(Button({
+      key: 'hide',
+      label: 'Hide',
+      onPress: () => {
+        band = undefined
+        $.ui.invalidate('ui.render')
+      },
+    }))
+    return Box({ flexDirection: 'column', children })
+  })
+
   on('command.run', { command: 'sharpen' }, async ($, e) => {
     const word = e.args.trim().toLowerCase()
+    if (word === 'last') {
+      const text = last
+        ? 'You typed:\n' + last.typed + '\n\nClaude received:\n' + last.sent
+        : 'No prompt has been rewritten in this session yet.'
+      return { text, isTextDisplayOnly: true }
+    }
     if (word === 'on' || word === 'off') {
       session.choice = word === 'on'
       let scope = ''
