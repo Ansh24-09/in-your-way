@@ -80,7 +80,7 @@ function isChoice(number, text, choiceCount) {
 }
 
 function lostNumbers(original, rewrite, choiceCount) {
-  const kept = numbers(rewrite)
+  const kept = numbers(rewrite.replace(/(\d)(?:st|nd|rd|th)\b/gi, '$1')) // "turning 60" may become "60th birthday"
   return [...numbers(original)].filter(number => {
     if (isChoice(number, original, choiceCount)) return false
     const word = NUMBER_WORDS[Number(number)]

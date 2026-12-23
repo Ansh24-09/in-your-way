@@ -98,6 +98,7 @@ const accept = [
   ['a missing space after a full stop', 'the menu is broken.please fix it on phones', 'Fix the broken navigation menu on mobile devices.'],
   ['a prompt typed in capitals', 'PLEASE FIX THE LOGIN PAGE IT IS BROKEN', 'Fix the broken login page.'],
   ['a thousands separator', 'the list has 5000 orders and is slow', 'Reduce load time of the order list, which holds 5,000 orders.'],
+  ['"60" written as "60th"', 'make a page for my mom, she is turning 60 soon', "Build a page for my mom's 60th birthday."],
   ['a plural acronym', 'our APIS are slow, speed them up', 'Reduce the latency of our APIs.'],
   ['smart quotes', 'change the button text to “Buy now” please', 'Change the button label to "Buy now".'],
   ['"don\'t" reworded as "leave as is"', "speed up the orders page but don't change the design", 'Improve orders page load time. Leave the design as is.', [["don't change the design", 'Leave the design as is']]],

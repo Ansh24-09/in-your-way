@@ -1,7 +1,7 @@
 {
   "name": "in-your-way",
   "displayName": "In Your Way",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Turns a rough prompt into a precise engineering brief before Claude reads it",
   "author": { "name": "Shivansh" },
   "keywords": ["prompt", "rewrite", "context"],

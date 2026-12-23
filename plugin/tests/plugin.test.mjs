@@ -142,6 +142,8 @@ test('lift and restore are inverse when markers stay in place', () => {
 test('fidelity check', () => {
   assert.deepEqual(findLosses('use 2 agents', 'Run two agents'), [])
   assert.deepEqual(findLosses('keep it under 50ms', 'Latency below 50 ms'), [])
+  assert.deepEqual(findLosses('my mom is turning 60', 'Plan a 60th birthday'), [])
+  assert.deepEqual(findLosses('my mom is turning 60', 'Plan a 61st birthday'), ['60'])
   assert.deepEqual(findLosses('port 8080', 'the port'), ['8080'])
   assert.deepEqual(findLosses('rename getUser to fetch_user', 'Rename the function'), ['getUser', 'fetch_user'])
 })
