@@ -2,13 +2,30 @@
 
 This improves the rewriting instructions (`plugin/instructions.txt`) by scoring them on sample messages. No model is fine-tuned.
 
-**Use `instructions/recommended.txt`** (the same text as `v10.txt`). It keeps the reply format of plugin 0.1.1.
+**Use `instructions/recommended.txt`** (`v13.txt` with one term corrected after scoring: "regression since the update" instead of "introduced by", which states a cause). It keeps the reply format of plugin 0.1.1.
+
+## Round 4: v13 against v10, on 16 prompts neither had seen
+
+The goal was stronger engineering wording at the same accuracy. Two blind judges scored the same rewrites.
+
+| | v10 | v13 (recommended) |
+| :- | :- | :- |
+| Engineering wording, 0 to 3, judge 1 / judge 2 | 1.88 / 1.44 | 2.56 / 2.44 |
+| Preferred | 4 / 2 | 9 / 9 |
+| Accurate | 11 / 11 of 16 | 12 / 11 of 16 |
+| Facts kept | 53 of 56 | 53 of 56 |
+| Inventions | 3 / 4 | 1 / 2 |
+| Ready to act on, 0 to 3 | 2.75 / 2.69 | 2.81 / 2.81 |
+| Sentences that repeat something already said | 1 / 0 | 5 / 2 |
+| Average length | 40 words | 41 words |
+
+The wording is clearly stronger and accuracy is about the same. These prompts were harder than round 3's: v10 scored 14 of 14 there. Faults left in v13: it dropped the reason once (`z01`), turned "instantly" into "fast" (`z03`), and repeats itself a little more.
 
 ## Round 3: v10 against v7, on 14 prompts neither had seen
 
 Live use showed that v7 lost the reason behind a request, turned "maybe" into "should", invented definitions and chose technology. Half of these prompts are long and rambling. Two blind judges scored the same rewrites.
 
-| | v7 | v10 (recommended) |
+| | v7 | v10 |
 | :- | :- | :- |
 | Accurate, judge 1 / judge 2 | 11 / 12 of 14 | 14 / 14 of 14 |
 | Facts kept | 50 of 52 | 52 of 52 |
@@ -73,11 +90,13 @@ The accuracy gap is one message, which is too small to call proven. Each version
 | v7 | v6 plus a ban on suggested causes and investigation steps. Shipped in plugin 0.1.6 and 0.1.7 |
 | v8 | Keeps the reason, keeps "maybe" open, asks instead of defining. Kept every fact on `held4`, but its engineering wording scored lower and it joined separate facts. Dropped |
 | v9 | v8, opening with the task again. Dropped the reason on some prompts |
-| v10 | v9 plus a worked example for the reason and a final check. Recommended |
+| v10 | v9 plus a worked example for the reason and a final check. Shipped in plugin 0.1.8 |
+| v11, v12 | A longer list of terms, then a worked example. The wording stayed plain. Dropped after one run each on seen prompts |
+| v13 | Written as a senior engineer rather than an editor, with a technical register and a rule for requests that clash with a limit. Recommended |
 
 ## Files
 
-- `make_samples.py` writes `samples.json`: 120 messages (32 for tuning, in `tune` and `tune2`; 88 written as unseen, in `held` to `held5`). All have now been read, so a future comparison needs new unseen ones.
+- `make_samples.py` writes `samples.json`: 136 messages (32 for tuning, in `tune` and `tune2`; 104 written as unseen, in `held` to `held6`). All have now been read, so a future comparison needs new unseen ones.
 - `flatten.py`, `score.py`, `code_check.mjs`: turn replies into text, check literals, and run the plugin's own checks.
 - `make_blind_pairs.py`, `compare.py`: prepare a blind comparison and total the verdict.
 - `runs/`: every rewrite, verdict and key behind the numbers above.
