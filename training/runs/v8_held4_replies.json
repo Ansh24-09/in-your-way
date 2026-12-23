@@ -1,0 +1,92 @@
+{
+  "w01": {
+    "action": "rewrite",
+    "prompt": "Me and 4 friends share a flat, and we keep fighting over whose turn it is to clean and take out the bins. I want a shared web page that we all open on our phones and that shows whose turn it is this week for cleaning and bins. The turn should rotate by itself. Maybe a way to swap turns, though I'm not sure we need it. It is a web page, not an app, and nobody will install anything.",
+    "limits": [
+      {"said": "i first thought of an app but no a page is fine", "kept": "It is a web page, not an app"},
+      {"said": "nobody will install anything", "kept": "nobody will install anything"}
+    ]
+  },
+  "w02": {
+    "action": "rewrite",
+    "prompt": "I want a small page where I paste in a piece of text, and it shows the word count and the estimated reading time. It must work without an internet connection.",
+    "limits": []
+  },
+  "w03": {
+    "action": "rewrite",
+    "prompt": "Customers say the discount code in the Diwali sale email doesn't work, but it works when I try it. I think the problem started after the Diwali sale, and I have around 30 complaints. I think it could be that customers type the code with a space in it, or that the code has expired for them, but I really don't know. Find out what the actual cause is. Don't change the codes that have already been sent out, since people already have them.",
+    "limits": [
+      {"said": "dont change the codes that are already sent out", "kept": "Don't change the codes that have already been sent out"}
+    ]
+  },
+  "w04": {
+    "action": "rewrite",
+    "prompt": "Our food bank volunteers track donations in a shared spreadsheet, and it is chaos: people overwrite each other's entries. Last month we gave away items that were already promised to someone else. I want a better way to track donations and promises, where people stop overwriting each other and promised items are not given to anyone else. The volunteers are mostly retired, so it can't be complicated. It could still be a spreadsheet, honestly, if that stops the overwriting. We have no money for this.",
+    "limits": [
+      {"said": "so it cant be complicated", "kept": "it can't be complicated"},
+      {"said": "we have no money for this", "kept": "We have no money for this."}
+    ]
+  },
+  "w05": {
+    "action": "rewrite",
+    "prompt": "On the admin page, show which teachers are really active and which aren't. Ask me what counts as really active.",
+    "limits": []
+  },
+  "w06": {
+    "action": "rewrite",
+    "prompt": "Make the invoice go out on the last day of the month, not on the 1st, as my accountant said. Send it as a PDF, not Word. Copy me on it. If the last day of the month is a Sunday, I guess it should go out on the Friday before, but I'm not sure, so ask me if that gets complicated.",
+    "limits": [
+      {"said": "make the invoice go out on the 1st", "kept": "not on the 1st"},
+      {"said": "pdf not word", "kept": "Send it as a PDF, not Word"}
+    ]
+  },
+  "w07": {
+    "action": "unchanged",
+    "prompt": "",
+    "limits": []
+  },
+  "w08": {
+    "action": "rewrite",
+    "prompt": "The live map page that shows where our drivers are drains their phone batteries. Drivers keep it open all day, and by 3 their phone is dead, so they stop using it, and then we can't see where they are, which is the whole point of the map. Does it really need to update every second? I'd be OK with less frequent updates. Reduce how often the map updates so the battery lasts through the day, but don't remove the map, since the drivers like it.",
+    "limits": [
+      {"said": "dont remove the map tho they like it", "kept": "don't remove the map"}
+    ]
+  },
+  "w09": {
+    "action": "rewrite",
+    "prompt": "I'm making a birthday page for my mom with our photos, and relatives can write messages on it, like a guestbook. My mom turns 60 on the 14th, so it has to be ready before that. Relatives are in different countries, so they need to reach it online. Music maybe, but my sister thinks it's cheesy, so that's optional. Mom must not see it before the 14th. Don't let messages get deleted by accident.",
+    "limits": [
+      {"said": "mom must not see it before", "kept": "Mom must not see it before the 14th"},
+      {"said": "dont let messages get deleted by accident", "kept": "Don't let messages get deleted by accident"}
+    ]
+  },
+  "w10": {
+    "action": "rewrite",
+    "prompt": "Checkout has too many steps, and my customers complain about it. Reduce the number of steps in checkout. Check first: the steps the checkout currently has in the project.",
+    "limits": []
+  },
+  "w11": {
+    "action": "rewrite",
+    "prompt": "This is my son's first program:\n[[BLOCK_1]]\nExplain to him why it stops at 7x9 when it should print the 7 times table. He is 11, so pitch the explanation at an 11-year-old, and maybe give him one small thing to try next. Don't rewrite it for him.",
+    "limits": [
+      {"said": "dont rewrite it for him", "kept": "Don't rewrite it for him."}
+    ]
+  },
+  "w12": {
+    "action": "rewrite",
+    "prompt": "Coaching center ke liye ek fees system chahiye jisme record ho ki kisne fees di aur kisne nahi. Abhi hum register me likhte hain, aur usme galti ho jaati hai. Shayad parents ko fees ka reminder bhi bhejna chahiye, lekin abhi dekhte hain, pakka nahi. Pura system Hindi me hona chahiye, kyunki staff English me comfortable nahi hai.",
+    "limits": []
+  },
+  "w13": {
+    "action": "unchanged",
+    "prompt": "",
+    "limits": [
+      {"said": "leave \"retries\" at 3", "kept": ""}
+    ]
+  },
+  "w14": {
+    "action": "rewrite",
+    "prompt": "My site goes down sometimes at night. My hosting provider says the problem is my code, and I say the problem is on their side. Who is right, and what is actually causing the downtime?",
+    "limits": []
+  }
+}

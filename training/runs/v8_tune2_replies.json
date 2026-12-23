@@ -1,0 +1,95 @@
+{
+ "u01": {
+  "action": "rewrite",
+  "prompt": "Build a simple credit ledger app for my dad's small medical shop, so the monthly arguments about who owes what stop. Right now he writes everything in a notebook: who has taken medicine on credit and how much they owe. He runs it on his phone. He adds a customer's name and the amount owed, and when the customer pays he taps that entry to mark it paid. He can't type fast, so the buttons must be big. Maybe an SMS reminder to customers who owe money, optionally: I'm not sure, and he might find it rude. Only credit: no stock tracking, I've dropped that idea.",
+  "limits": [
+   {
+    "said": "no leave that, just credit",
+    "kept": "Only credit: no stock tracking"
+   }
+  ]
+ },
+ "u02": {
+  "action": "rewrite",
+  "prompt": "Build a study timer page using the Pomodoro method: 25 minutes of work, then a 5 minute break. It plays a sound when each interval ends. The timer must keep counting when I switch to another browser tab.",
+  "limits": []
+ },
+ "u03": {
+  "action": "rewrite",
+  "prompt": "Find out why some parents are getting absence messages for the wrong child. Since last week, some parents get a message about another student, for example ravis mom got one saying priya is absent. This happens maybe 1 in 20 times, not every time. I suspect the new phone numbers we imported, but I'm not sure. A friend thinks two teachers marking attendance at once could cause it. The principal is angry about this. Find the cause first and report it to me before we decide on any fix. You must not send messages to any real parents while testing.",
+  "limits": [
+   {
+    "said": "dont message any real parents while testing",
+    "kept": "must not send messages to any real parents while testing"
+   },
+   {
+    "said": "find it first and tell me, then we decide",
+    "kept": "Find the cause first and report it to me before we decide on any fix"
+   }
+  ]
+ },
+ "u04": {
+  "action": "rewrite",
+  "prompt": "Our club website needs an events section that club members can edit themselves. Half the events listed are from 2023, and nobody knows how to update the site since the person who built it left. Normal members should be able to add, change and remove events without calling me. It can look the same, I don't care about that. Events come first, photos maybe too.",
+  "limits": [
+   {
+    "said": "it can look the same i dont care about that",
+    "kept": "It can look the same, I don't care about that"
+   }
+  ]
+ },
+ "u05": {
+  "action": "rewrite",
+  "prompt": "I want to find which of our products are not doing well, so we can stop making them. The data is in orders.csv and returns.csv. Ask me what counts as 'not doing well'.",
+  "limits": []
+ },
+ "u06": {
+  "action": "rewrite",
+  "prompt": "Build a booking form for my photography thing. It asks for name, date and type of shoot. I'd like submissions to reach me on WhatsApp, because I never check email, but I'm not sure WhatsApp is easy to set up. If it's hard, email is fine. People keep booking days I'm already busy, so the form needs some way to show people which days I'm busy. Don't ask for payment yet.",
+  "limits": [
+   {
+    "said": "dont ask them for payment yet",
+    "kept": "Don't ask for payment yet"
+   }
+  ]
+ },
+ "u07": {
+  "action": "rewrite",
+  "prompt": "Build a single page showing my 3 cats. Each cat has a photo and a funny fact. My niece will look at it, so nothing scary.",
+  "limits": [
+   {
+    "said": "nothing scary",
+    "kept": "nothing scary"
+   }
+  ]
+ },
+ "u08": {
+  "action": "rewrite",
+  "prompt": "The export is too slow. People click it and go get tea, and it's worst at month end when everyone exports at once. Because people click export again while they wait, we end up with two exports. The goal is that nobody needs to click it a second time. It doesn't need to be instant. Emailing the file when it's ready is one possibility, but I'm open to other ideas. The file format has to stay, because the accounts department has macros in it.",
+  "limits": [
+   {
+    "said": "the file format has to stay",
+    "kept": "The file format has to stay"
+   }
+  ]
+ },
+ "u09": {
+  "action": "rewrite",
+  "prompt": "Shorten the signup, because people give up before finishing it. Assumption: I mean the signup form itself, with fewer fields or steps to fill in.",
+  "limits": []
+ },
+ "u10": {
+  "action": "rewrite",
+  "prompt": "My little brother is bored of the maths game I made, so I want it to adjust to how he's doing. When he gets about 5 right in a row, make it harder. When he gets stuck, make it easier. Ask me what counts as stuck: I'm guessing maybe 2 or 3 wrong answers. Optionally, if there's an easy way, add dinosaurs, since he likes them. No timer, because he gets stressed. No login or anything like that.",
+  "limits": [
+   {
+    "said": "no timer he gets stressed",
+    "kept": "No timer"
+   },
+   {
+    "said": "no login or anything",
+    "kept": "No login or anything like that"
+   }
+  ]
+ }
+}
