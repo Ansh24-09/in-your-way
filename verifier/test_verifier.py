@@ -43,6 +43,12 @@ class Meaning(unittest.TestCase):
                 self.assertIn(old, GOOD[case_id])
                 self.assertIn(code, judge(case_id, GOOD[case_id].replace(old, new)))
 
+    def test_small_numbers_may_be_spelled_out(self):
+        found = check_rewrite("3 customers complained", "Three customers complained.")
+        self.assertNotIn("lost-literal", {code for _, code, _ in found})
+        found = check_rewrite("3 customers complained", "Four customers complained.")
+        self.assertIn("lost-literal", {code for _, code, _ in found})
+
     def test_unchanged_and_empty(self):
         self.assertIn("unchanged", judge("rename", CASES["rename"]["prompt"]))
         self.assertIn("empty", judge("rename", "  "))

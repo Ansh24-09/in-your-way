@@ -36,6 +36,9 @@ QUOTED_RE = re.compile(r"[\"“`]([^\"”`\n]{2,80})[\"”`]")
 NUMBER_RE = re.compile(r"(?<![\w.])\d+(?:[.,]\d+)*")
 
 
+NUMBER_WORDS = "zero one two three four five six seven eight nine ten eleven twelve".split()
+
+
 def norm(text):
     return re.sub(r"\s+", " ", text.replace("’", "'").replace("“", '"').replace("”", '"')).lower()
 
@@ -65,7 +68,9 @@ def literals(text):
 def has_literal(literal, text):
     if NUMBER_RE.fullmatch(literal):
         plain = literal.replace(",", "")
-        return any(m.group(0).replace(",", "") == plain for m in NUMBER_RE.finditer(text))
+        word = NUMBER_WORDS[int(plain)] if plain.isdigit() and int(plain) < len(NUMBER_WORDS) else None
+        return any(m.group(0).replace(",", "") == plain for m in NUMBER_RE.finditer(text)) or bool(
+            word and re.search(rf"\b{word}\b", text, re.I))
     return norm(literal) in norm(text)
 
 
